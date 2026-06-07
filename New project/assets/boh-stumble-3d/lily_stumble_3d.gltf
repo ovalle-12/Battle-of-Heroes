@@ -1,0 +1,749 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "Sphere_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  209,
+                          "bufferView":  0,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  209,
+                          "bufferView":  1,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      208
+                                  ],
+                          "count":  1080,
+                          "bufferView":  2,
+                          "componentType":  5123
+                      },
+                      {
+                          "name":  "Box_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  24,
+                          "bufferView":  3,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  24,
+                          "bufferView":  4,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      23
+                                  ],
+                          "count":  36,
+                          "bufferView":  5,
+                          "componentType":  5123
+                      }
+                  ],
+    "buffers":  [
+                    {
+                        "uri":  "lily_stumble_3d.bin",
+                        "byteLength":  7824
+                    }
+                ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ],
+                       "name":  "Lily"
+                   }
+               ],
+    "bufferViews":  [
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  0,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  2508,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2160,
+                            "byteOffset":  5016,
+                            "target":  34963,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7176,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7464,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  72,
+                            "byteOffset":  7752,
+                            "target":  34963,
+                            "buffer":  0
+                        }
+                    ],
+    "asset":  {
+                  "version":  "2.0",
+                  "generator":  "Codex BOH Stumble Pack"
+              },
+    "meshes":  [
+                   {
+                       "name":  "Lily_sphere|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  8,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|accent",
+                       "primitives":  [
+                                          {
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_sphere|skin",
+                       "primitives":  [
+                                          {
+                                              "material":  5,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_sphere|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|accent_glow",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_sphere|boots",
+                       "primitives":  [
+                                          {
+                                              "material":  7,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|weapon",
+                       "primitives":  [
+                                          {
+                                              "material":  0,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Lily_box|trim",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   }
+               ],
+    "scene":  0,
+    "nodes":  [
+                  {
+                      "extras":  {
+                                     "title":  "Ingeniera tactica",
+                                     "style":  "party-runner-chibi",
+                                     "source":  "Battle of Heroes"
+                                 },
+                      "name":  "Lily",
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16,
+                                       17,
+                                       18,
+                                       19
+                                   ]
+                  },
+                  {
+                      "scale":  [
+                                    1.18,
+                                    1.4,
+                                    0.93
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.46,
+                                          0
+                                      ],
+                      "name":  "Lily_Body",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.8,
+                                    0.24,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.55,
+                                          0.52
+                                      ],
+                      "name":  "Lily_ChestBand",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.88,
+                                    0.17,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.02,
+                                          0.54
+                                      ],
+                      "name":  "Lily_Belt",
+                      "mesh":  2
+                  },
+                  {
+                      "scale":  [
+                                    0.82,
+                                    0.9,
+                                    0.8
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.62,
+                                          0.05
+                                      ],
+                      "name":  "Lily_Head",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.88,
+                                    0.34,
+                                    0.82
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.93,
+                                          -0.02
+                                      ],
+                      "name":  "Lily_HairCap",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.6,
+                                    0.11,
+                                    0.07
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.57,
+                                          0.63
+                                      ],
+                      "name":  "Lily_Visor",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          -0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Lily_Arm_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Lily_Arm_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          -1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Lily_Hand_L",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Lily_Hand_R",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Lily_Leg_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Lily_Leg_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Lily_Boot_L",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Lily_Boot_R",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.2,
+                                    0.18,
+                                    0.22
+                                ],
+                      "translation":  [
+                                          0,
+                                          3.07,
+                                          0.12
+                                      ],
+                      "name":  "Lily_HairFront",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.56,
+                                    0.62,
+                                    0.26
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.44,
+                                          -0.56
+                                      ],
+                      "name":  "Lily_Backpack",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.1,
+                                    0.18,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0.18,
+                                          1.96,
+                                          -0.52
+                                      ],
+                      "name":  "Lily_Antenna",
+                      "mesh":  8
+                  },
+                  {
+                      "scale":  [
+                                    0.08,
+                                    0.42,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          1.2,
+                                          1.16,
+                                          0.1
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "Lily_WeaponHandle",
+                      "mesh":  9
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.12,
+                                    0.2
+                                ],
+                      "translation":  [
+                                          1.34,
+                                          1.45,
+                                          0.18
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "Lily_WeaponBlade",
+                      "mesh":  8
+                  }
+              ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.24,
+                                                       "baseColorFactor":  [
+                                                                               0.537255,
+                                                                               0.94902,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.18
+                                                   },
+                          "name":  "weapon",
+                          "emissiveFactor":  [
+                                                 0.560784,
+                                                 0.909804,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.35,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.843137,
+                                                                               0.364706,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.22
+                                                   },
+                          "name":  "accent"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.84,
+                                                       "baseColorFactor":  [
+                                                                               0.929412,
+                                                                               0.968627,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.04
+                                                   },
+                          "name":  "primary"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.42,
+                                                       "baseColorFactor":  [
+                                                                               0.070588,
+                                                                               0.082353,
+                                                                               0.14902,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "trim"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.7,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.74902,
+                                                                               0.345098,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.04
+                                                   },
+                          "name":  "hair"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.96,
+                                                       "baseColorFactor":  [
+                                                                               0.94902,
+                                                                               0.780392,
+                                                                               0.654902,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0
+                                                   },
+                          "name":  "skin"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.26,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.843137,
+                                                                               0.364706,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "accent_glow",
+                          "emissiveFactor":  [
+                                                 0.560784,
+                                                 0.909804,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.42,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "boots"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.4,
+                                                       "baseColorFactor":  [
+                                                                               0.27451,
+                                                                               0.654902,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.18
+                                                   },
+                          "name":  "secondary"
+                      }
+                  ]
+}

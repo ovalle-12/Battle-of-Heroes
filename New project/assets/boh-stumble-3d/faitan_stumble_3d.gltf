@@ -1,0 +1,743 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "Sphere_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  209,
+                          "bufferView":  0,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  209,
+                          "bufferView":  1,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      208
+                                  ],
+                          "count":  1080,
+                          "bufferView":  2,
+                          "componentType":  5123
+                      },
+                      {
+                          "name":  "Box_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  24,
+                          "bufferView":  3,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  24,
+                          "bufferView":  4,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      23
+                                  ],
+                          "count":  36,
+                          "bufferView":  5,
+                          "componentType":  5123
+                      }
+                  ],
+    "buffers":  [
+                    {
+                        "uri":  "faitan_stumble_3d.bin",
+                        "byteLength":  7824
+                    }
+                ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ],
+                       "name":  "Faitan"
+                   }
+               ],
+    "bufferViews":  [
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  0,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  2508,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2160,
+                            "byteOffset":  5016,
+                            "target":  34963,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7176,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7464,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  72,
+                            "byteOffset":  7752,
+                            "target":  34963,
+                            "buffer":  0
+                        }
+                    ],
+    "asset":  {
+                  "version":  "2.0",
+                  "generator":  "Codex BOH Stumble Pack"
+              },
+    "meshes":  [
+                   {
+                       "name":  "Faitan_sphere|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_box|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  8,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_box|accent",
+                       "primitives":  [
+                                          {
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_sphere|skin",
+                       "primitives":  [
+                                          {
+                                              "material":  5,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_sphere|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_box|accent_glow",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_sphere|boots",
+                       "primitives":  [
+                                          {
+                                              "material":  7,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_box|weapon",
+                       "primitives":  [
+                                          {
+                                              "material":  0,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Faitan_box|trim",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   }
+               ],
+    "scene":  0,
+    "nodes":  [
+                  {
+                      "extras":  {
+                                     "title":  "Ninja de doble filo",
+                                     "style":  "party-runner-chibi",
+                                     "source":  "Battle of Heroes"
+                                 },
+                      "name":  "Faitan",
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16,
+                                       17,
+                                       18,
+                                       19
+                                   ]
+                  },
+                  {
+                      "scale":  [
+                                    1.16,
+                                    1.4,
+                                    0.94
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.46,
+                                          0
+                                      ],
+                      "name":  "Faitan_Body",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.76,
+                                    0.24,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.55,
+                                          0.52
+                                      ],
+                      "name":  "Faitan_ChestBand",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.9,
+                                    0.17,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.02,
+                                          0.54
+                                      ],
+                      "name":  "Faitan_Belt",
+                      "mesh":  2
+                  },
+                  {
+                      "scale":  [
+                                    0.82,
+                                    0.9,
+                                    0.8
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.62,
+                                          0.05
+                                      ],
+                      "name":  "Faitan_Head",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.9,
+                                    0.42,
+                                    0.84
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.94,
+                                          -0.02
+                                      ],
+                      "name":  "Faitan_HairCap",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.48,
+                                    0.11,
+                                    0.07
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.57,
+                                          0.63
+                                      ],
+                      "name":  "Faitan_Visor",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          -0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Faitan_Arm_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Faitan_Arm_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          -1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Faitan_Hand_L",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Faitan_Hand_R",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Faitan_Leg_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Faitan_Leg_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Faitan_Boot_L",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Faitan_Boot_R",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.56,
+                                    0.18,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.36,
+                                          0.6
+                                      ],
+                      "name":  "Faitan_Mask",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.08,
+                                    0.88,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          -0.18,
+                                          1.82,
+                                          -0.42
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.309017,
+                                       0.951057
+                                   ],
+                      "name":  "Faitan_SwordBackA",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.08,
+                                    0.88,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          0.18,
+                                          1.82,
+                                          -0.42
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.309017,
+                                       0.951057
+                                   ],
+                      "name":  "Faitan_SwordBackB",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.06,
+                                    0.4,
+                                    0.06
+                                ],
+                      "translation":  [
+                                          1.18,
+                                          1.14,
+                                          0.12
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.207912,
+                                       0.978148
+                                   ],
+                      "name":  "Faitan_WeaponHandle",
+                      "mesh":  8
+                  },
+                  {
+                      "scale":  [
+                                    0.08,
+                                    0.48,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          1.3,
+                                          1.44,
+                                          0.2
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.207912,
+                                       0.978148
+                                   ],
+                      "name":  "Faitan_WeaponBlade",
+                      "mesh":  7
+                  }
+              ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.16,
+                                                       "baseColorFactor":  [
+                                                                               0.87451,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.28
+                                                   },
+                          "name":  "weapon"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.38,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.1
+                                                   },
+                          "name":  "accent"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.62,
+                                                       "baseColorFactor":  [
+                                                                               0.086275,
+                                                                               0.133333,
+                                                                               0.247059,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "primary"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.3,
+                                                       "baseColorFactor":  [
+                                                                               0.05098,
+                                                                               0.062745,
+                                                                               0.12549,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.14
+                                                   },
+                          "name":  "trim"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.58,
+                                                       "baseColorFactor":  [
+                                                                               0.070588,
+                                                                               0.129412,
+                                                                               0.235294,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "hair"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.96,
+                                                       "baseColorFactor":  [
+                                                                               0.952941,
+                                                                               0.780392,
+                                                                               0.643137,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0
+                                                   },
+                          "name":  "skin"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.2,
+                                                       "baseColorFactor":  [
+                                                                               0.392157,
+                                                                               1,
+                                                                               0.941176,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.06
+                                                   },
+                          "name":  "accent_glow",
+                          "emissiveFactor":  [
+                                                 0.392157,
+                                                 1,
+                                                 0.941176
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.32,
+                                                       "baseColorFactor":  [
+                                                                               0.05098,
+                                                                               0.062745,
+                                                                               0.12549,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.18
+                                                   },
+                          "name":  "boots"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.34,
+                                                       "baseColorFactor":  [
+                                                                               0.098039,
+                                                                               0.827451,
+                                                                               0.768627,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.18
+                                                   },
+                          "name":  "secondary"
+                      }
+                  ]
+}

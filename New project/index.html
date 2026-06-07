@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle of Heroes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula nebula--one"></div>
+    <div class="nebula nebula--two"></div>
+    <div class="nebula nebula--three"></div>
+    <div class="star-layer star-layer--far"></div>
+    <div class="star-layer star-layer--mid"></div>
+    <div class="star-layer star-layer--near"></div>
+    <div class="mothership mothership--alpha"></div>
+    <div class="mothership mothership--beta"></div>
+    <div class="fighter fighter--one"></div>
+    <div class="fighter fighter--two"></div>
+    <div class="fighter fighter--three"></div>
+  </div>
+
+  <main class="app-shell">
+    <section class="panel menu-panel" id="main-menu-screen">
+      <header class="menu-top">
+        <div class="brand-lockup">
+          <p class="eyebrow">G.M. Studios</p>
+          <div class="menu-logo">
+            <div class="menu-logo__gun" aria-hidden="true">
+              <span class="menu-logo__flash"></span>
+            </div>
+            <h1 class="menu-title">
+              <span>Battle</span>
+              <span class="menu-title__small">Of</span>
+              <span>Heroes</span>
+            </h1>
+          </div>
+          <p class="menu-subtitle">Arena turbo galactica con heroes, skins y rutas espaciales extremas</p>
+        </div>
+        <div class="coin-badge">
+          <span class="coin-symbol">$$</span>
+          <span>Puntos</span>
+          <strong id="menu-coins">0</strong>
+        </div>
+      </header>
+
+      <div class="menu-stage">
+        <section class="menu-copy">
+          <div class="copy-card">
+            <p class="eyebrow">Preview #2</p>
+            <h2>Choque estelar con energia de torneo</h2>
+            <p>Segunda preview de la TestV2: Tech Update. Ahora la arena suma misiones, hordas de prueba, jefes nuevos y algunas mejoras secretas para empujar tu escuadron mucho mas lejos.</p>
+          </div>
+
+          <div class="action-stack">
+            <button class="main-action main-action--gold" data-main-action="solo">Solo</button>
+            <button class="main-action main-action--blue" data-main-action="multi">Multijugador</button>
+            <button class="main-action main-action--orange" data-main-action="horde">Horda</button>
+            <button class="main-action main-action--red" data-main-action="travel">Viaje Interestelar</button>
+            <button class="main-action main-action--steel" data-main-action="hero">Heroe</button>
+            <button class="main-action main-action--steel" data-main-action="shop">Tienda</button>
+          </div>
+        </section>
+
+        <section class="hero-stage">
+          <div class="hero-stage__glow"></div>
+          <div class="hero-stage__rings"></div>
+          <div class="hero-stage__ship hero-stage__ship--left"></div>
+          <div class="hero-stage__ship hero-stage__ship--right"></div>
+          <div class="hero-stage__portrait" id="menu-stage-portrait"></div>
+          <div class="hero-stage__caption">
+            <p class="eyebrow">Heroe activo</p>
+            <strong id="menu-hero-name">Jack</strong>
+            <span id="menu-hero-skin">Skin: Base</span>
+          </div>
+        </section>
+
+        <aside class="profile-panel">
+          <div class="profile-panel__hero">
+            <div class="profile-panel__portrait" id="menu-hero-portrait"></div>
+            <div>
+              <p class="eyebrow">Escuadron</p>
+              <h3 id="menu-hero-card-name">Jack</h3>
+              <p id="menu-hero-map">Mapa favorito: Orbital Ring</p>
+            </div>
+          </div>
+
+          <div class="profile-chip">
+            <div class="profile-chip__portrait" id="menu-lucas-portrait"></div>
+            <div>
+              <p class="eyebrow">Lucas</p>
+              <p id="menu-lucas-tip">Lucas: Si el rival falla, entra con todo.</p>
+            </div>
+          </div>
+
+          <div class="profile-chip profile-chip--stats">
+            <p class="eyebrow">Progreso</p>
+            <p id="inventory-summary">3 heroes, 0 skins extra y 1 mapa.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="menu-bottom">
+        <article class="feature-tile">
+          <p class="eyebrow">Choque principal</p>
+          <h3>Batallas 1v1 con poderes distintos</h3>
+          <p>Jack rompe la distancia, Sarah castiga con ritmo, R.E.D presiona con disparos, Lucas juega con control y Faitan corta el aire con sus dos espadas.</p>
+        </article>
+        <article class="feature-tile feature-tile--accent">
+          <p class="eyebrow">Modo de prueba</p>
+          <h3>Horda</h3>
+          <p>Resiste oleadas de G.R.E.Y, sobrevive a los comandantes y espera al miniboss final cuando todo se ponga serio.</p>
+        </article>
+      </section>
+    </section>
+
+    <section class="panel hidden" id="hero-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Heroe</p>
+          <h2>Escoge heroe, skin y estilo</h2>
+        </div>
+        <button class="ghost-button" data-go-main>Volver</button>
+      </div>
+
+      <div class="hero-layout">
+        <div class="character-grid" id="hero-grid"></div>
+        <aside class="hero-sidebar">
+          <div class="hero-spotlight">
+            <div class="hero-spotlight__portrait" id="hero-feature-portrait"></div>
+            <div>
+              <p class="eyebrow">Seleccion actual</p>
+              <h3 id="hero-selected-name">Jack</h3>
+              <p id="hero-selected-skin">Base</p>
+            </div>
+          </div>
+
+          <div class="selection-card">
+            <p class="eyebrow">Consejo</p>
+            <p>Usar cambia al heroe activo. Skin rota entre tus estilos desbloqueados. Faitan aparece cuando Lucas ya forma parte del equipo.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="shop-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Tienda</p>
+          <h2>Misiones, lootboxes, heroes especiales y nuevos sectores</h2>
+        </div>
+        <button class="ghost-button" data-go-main>Volver</button>
+      </div>
+
+      <div class="shop-grid">
+        <article class="shop-card shop-card--wide mission-card">
+          <p class="eyebrow">Misiones</p>
+          <h3>Contrato Tech Update</h3>
+          <div class="mission-list" id="mission-list"></div>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Lootbox Basica</p>
+          <h3>Starter Tech Crate</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="lootbox-sprite"></div>
+          </div>
+          <p>Caja de 50 puntos: trae gadgets, skins y premios modestos con menos probabilidad de objetos raros.</p>
+          <button class="main-action main-action--gold" id="buy-lootbox-basic">Comprar Caja Basica (50)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Lootbox Tecnica</p>
+          <h3>Core Tech Crate</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="mid-lootbox-sprite"></div>
+          </div>
+          <p>Caja de 100 puntos: mejor equilibrio entre gadgets, skins y premios raros.</p>
+          <button class="main-action main-action--steel" id="buy-lootbox-mid">Comprar Caja Tech (100)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Lootbox Premium</p>
+          <h3>Space Lootbox Elite</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="elite-lootbox-sprite"></div>
+          </div>
+          <p>Caja de 200 puntos: sube mucho la probabilidad de heroes, skins top, gadgets raros y mapas.</p>
+          <button class="main-action main-action--blue" id="buy-lootbox-elite">Comprar Caja Elite (200)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Heroe especial</p>
+          <h3>Lucas</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="shop-lucas-sprite"></div>
+          </div>
+          <p>El inseparable amigo de R.E.D. Desbloquea control, disparos y nuevos consejos.</p>
+          <button class="main-action main-action--blue" id="buy-lucas">Comprar a Lucas (500 puntos)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Heroe legendario</p>
+          <h3>Faitan</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="shop-faitan-sprite"></div>
+          </div>
+          <p>Ninja de dos espadas. Solo aparece cuando ya has conseguido a Lucas.</p>
+          <button class="main-action main-action--red" id="buy-faitan">Comprar a Faitan (900 puntos)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Heroe Tech</p>
+          <h3>Lily</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="shop-lily-sprite"></div>
+          </div>
+          <p>Ingeniera tactica con torreta automatica. Solo aparece cuando ya has conseguido a Faitan.</p>
+          <button class="main-action main-action--blue" id="buy-lily">Comprar a Lily (1200 puntos)</button>
+        </article>
+
+        <article class="shop-card">
+          <p class="eyebrow">Heroe Caos</p>
+          <h3>Mirkako</h3>
+          <div class="shop-art shop-art--single">
+            <div class="shop-art__sprite" id="shop-mirkako-sprite"></div>
+          </div>
+          <p>Payaso peligroso que lanza globos con mucho knockback. Solo aparece despues de conseguir a Lily.</p>
+          <button class="main-action main-action--orange" id="buy-mirkako">Comprar a Mirkako (1500 puntos)</button>
+        </article>
+
+        <article class="shop-card shop-card--wide">
+          <p class="eyebrow">Taller</p>
+          <h3>Cohetes y retos</h3>
+          <div class="button-row">
+            <button class="main-action main-action--steel" id="buy-rocket-comet">Comprar Cohete Cometa (220)</button>
+            <button class="main-action main-action--steel" id="buy-rocket-night">Comprar Cohete Eclipse (320)</button>
+            <button class="main-action main-action--blue" id="challenge-lucas">Retar a Lucas</button>
+          </div>
+          <p id="workshop-status">En el Taller puedes comprar skins de cohete para Viaje Interestelar o lanzar un duelo especial contra Lucas.</p>
+        </article>
+
+        <article class="shop-card shop-card--wide">
+          <p class="eyebrow">Inventario</p>
+          <h3>Tus desbloqueos</h3>
+          <p id="shop-result">La galaxia esta lista para soltar algo raro.</p>
+        </article>
+      </div>
+
+      <div class="shop-open-overlay hidden" id="shop-open-overlay">
+        <div class="shop-open-card">
+          <p class="eyebrow" id="shop-open-title">Abriendo caja</p>
+          <div class="shop-open-anim">
+            <div class="shop-open-crate" id="shop-open-crate"></div>
+            <div class="shop-open-burst"></div>
+          </div>
+          <div class="shop-open-reward">
+            <div class="shop-open-reward__sprite" id="shop-open-reward-sprite"></div>
+            <div>
+              <h3 id="shop-open-reward-name">Recompensa</h3>
+              <p id="shop-open-reward-text">La caja empieza a vibrar...</p>
+            </div>
+          </div>
+          <button class="ghost-button" id="shop-open-close">Cerrar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="setup-screen">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow" id="setup-eyebrow">Solo</p>
+          <h2 id="setup-title">Configura tu aventura</h2>
+        </div>
+        <button class="ghost-button" data-go-main>Cancelar</button>
+      </div>
+
+      <div class="setup-layout">
+        <div class="setup-main">
+          <div class="selection-card" id="difficulty-block">
+            <p class="eyebrow">Dificultad</p>
+            <div class="option-grid" id="difficulty-options"></div>
+          </div>
+
+          <div class="selection-card">
+            <p class="eyebrow">Mapa o sector</p>
+            <div class="option-grid" id="map-options"></div>
+          </div>
+
+          <div class="selection-card" id="opponent-block">
+            <p class="eyebrow">Rival</p>
+            <div class="option-grid" id="opponent-options"></div>
+          </div>
+        </div>
+
+        <aside class="hero-sidebar">
+          <div class="hero-spotlight">
+            <div class="hero-spotlight__portrait" id="setup-hero-portrait"></div>
+            <div>
+              <p class="eyebrow">Tu heroe</p>
+              <h3 id="setup-player-name">Jack</h3>
+              <p id="setup-player-skin">Base</p>
+            </div>
+          </div>
+
+          <div class="selection-card">
+            <p class="eyebrow">Resumen</p>
+            <p id="setup-summary">Elige las opciones y entra al juego.</p>
+          </div>
+
+          <button class="main-action main-action--gold" id="start-match">Iniciar</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel hidden panel--game" id="game-screen">
+      <header class="hud">
+        <div class="hud-block">
+          <span class="hud-label" id="p1-name">Jugador 1</span>
+          <div class="health-bar">
+            <div class="health-fill" id="p1-health"></div>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="timer" id="timer">60</div>
+          <div class="coins-display">Puntos <span class="coin-symbol">$$</span> <strong id="hud-coins">0</strong></div>
+        </div>
+        <div class="hud-block hud-block--right">
+          <span class="hud-label" id="p2-name">Rival</span>
+          <div class="health-bar">
+            <div class="health-fill health-fill--enemy" id="p2-health"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="arena-frame">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Juego principal"></canvas>
+        <div class="controls-banner" id="battle-controls"></div>
+        <div class="countdown-overlay hidden" id="countdown-overlay">
+          <span id="countdown-text">3</span>
+        </div>
+      </div>
+
+      <section class="coach-panel">
+        <div class="coach-panel__portrait" id="lucas-portrait"></div>
+        <div>
+          <p class="eyebrow">Consejos de Lucas</p>
+          <h2>Lucas</h2>
+          <p id="lucas-tip">Salta cuando el rival cierre demasiado la distancia.</p>
+        </div>
+      </section>
+
+      <div class="result-overlay hidden" id="result-overlay">
+        <div class="result-card">
+          <p class="eyebrow">Partida terminada</p>
+          <h2 id="result-title">Victoria</h2>
+          <p id="result-text"></p>
+          <div class="button-row">
+            <button class="main-action main-action--gold" id="play-again">Jugar otra vez</button>
+            <button class="ghost-button" id="return-menu">Menu principal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

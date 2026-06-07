@@ -1,0 +1,669 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "Sphere_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  209,
+                          "bufferView":  0,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  209,
+                          "bufferView":  1,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      208
+                                  ],
+                          "count":  1080,
+                          "bufferView":  2,
+                          "componentType":  5123
+                      },
+                      {
+                          "name":  "Box_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  24,
+                          "bufferView":  3,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  24,
+                          "bufferView":  4,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      23
+                                  ],
+                          "count":  36,
+                          "bufferView":  5,
+                          "componentType":  5123
+                      }
+                  ],
+    "buffers":  [
+                    {
+                        "uri":  "red_stumble_3d.bin",
+                        "byteLength":  7824
+                    }
+                ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ],
+                       "name":  "R.E.D"
+                   }
+               ],
+    "bufferViews":  [
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  0,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  2508,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2160,
+                            "byteOffset":  5016,
+                            "target":  34963,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7176,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7464,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  72,
+                            "byteOffset":  7752,
+                            "target":  34963,
+                            "buffer":  0
+                        }
+                    ],
+    "asset":  {
+                  "version":  "2.0",
+                  "generator":  "Codex BOH Stumble Pack"
+              },
+    "meshes":  [
+                   {
+                       "name":  "R.E.D_sphere|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_box|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_box|accent_glow",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_box|glow",
+                       "primitives":  [
+                                          {
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_sphere|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_sphere|boots",
+                       "primitives":  [
+                                          {
+                                              "material":  5,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_box|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "R.E.D_box|weapon",
+                       "primitives":  [
+                                          {
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   }
+               ],
+    "scene":  0,
+    "nodes":  [
+                  {
+                      "extras":  {
+                                     "title":  "Droide de asalto",
+                                     "style":  "party-runner-chibi",
+                                     "source":  "Battle of Heroes"
+                                 },
+                      "name":  "R.E.D",
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16
+                                   ]
+                  },
+                  {
+                      "scale":  [
+                                    1.22,
+                                    1.42,
+                                    0.98
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.48,
+                                          0
+                                      ],
+                      "name":  "RED_Body",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.86,
+                                    0.34,
+                                    0.13
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.56,
+                                          0.56
+                                      ],
+                      "name":  "RED_ChestPlate",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.1,
+                                    0.05
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.26,
+                                          0.67
+                                      ],
+                      "name":  "RED_Core",
+                      "mesh":  2
+                  },
+                  {
+                      "scale":  [
+                                    0.84,
+                                    0.88,
+                                    0.8
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.6,
+                                          0.05
+                                      ],
+                      "name":  "RED_Head",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.64,
+                                    0.28,
+                                    0.11
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.58,
+                                          0.61
+                                      ],
+                      "name":  "RED_FacePlate",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.42,
+                                    0.1,
+                                    0.05
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.6,
+                                          0.71
+                                      ],
+                      "name":  "RED_Visor",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.3,
+                                    0.82,
+                                    0.32
+                                ],
+                      "translation":  [
+                                          -0.86,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "RED_Arm_L",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.3,
+                                    0.82,
+                                    0.32
+                                ],
+                      "translation":  [
+                                          0.86,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "RED_Arm_R",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.34,
+                                    0.84,
+                                    0.36
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.64,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "RED_Leg_L",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.34,
+                                    0.84,
+                                    0.36
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.64,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "RED_Leg_R",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.4,
+                                    0.23,
+                                    0.54
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.14,
+                                          0.2
+                                      ],
+                      "name":  "RED_Boot_L",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.4,
+                                    0.23,
+                                    0.54
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.14,
+                                          0.2
+                                      ],
+                      "name":  "RED_Boot_R",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.24,
+                                    0.2,
+                                    0.28
+                                ],
+                      "translation":  [
+                                          -0.82,
+                                          1.98,
+                                          0.2
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "RED_ShoulderLeft",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.24,
+                                    0.2,
+                                    0.28
+                                ],
+                      "translation":  [
+                                          0.82,
+                                          1.98,
+                                          0.2
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "RED_ShoulderRight",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.18,
+                                    0.42,
+                                    0.22
+                                ],
+                      "translation":  [
+                                          1.2,
+                                          1.36,
+                                          0.18
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.087156,
+                                       0.996195
+                                   ],
+                      "name":  "RED_WeaponBody",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.18,
+                                    0.14,
+                                    0.22
+                                ],
+                      "translation":  [
+                                          1.44,
+                                          1.52,
+                                          0.26
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.087156,
+                                       0.996195
+                                   ],
+                      "name":  "RED_WeaponTip",
+                      "mesh":  7
+                  }
+              ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.24,
+                                                       "baseColorFactor":  [
+                                                                               0.062745,
+                                                                               0.07451,
+                                                                               0.129412,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.34
+                                                   },
+                          "name":  "trim"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.18,
+                                                       "baseColorFactor":  [
+                                                                               0.607843,
+                                                                               0.929412,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.28
+                                                   },
+                          "name":  "weapon",
+                          "emissiveFactor":  [
+                                                 0.490196,
+                                                 0.933333,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.18,
+                                                       "baseColorFactor":  [
+                                                                               0.607843,
+                                                                               0.929412,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "glow",
+                          "emissiveFactor":  [
+                                                 0.490196,
+                                                 0.933333,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.26,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.313725,
+                                                                               0.415686,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.34
+                                                   },
+                          "name":  "secondary"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.2,
+                                                       "baseColorFactor":  [
+                                                                               0.607843,
+                                                                               0.929412,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "accent_glow",
+                          "emissiveFactor":  [
+                                                 0.490196,
+                                                 0.933333,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.22,
+                                                       "baseColorFactor":  [
+                                                                               0.101961,
+                                                                               0.12549,
+                                                                               0.215686,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.42
+                                                   },
+                          "name":  "boots"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.3,
+                                                       "baseColorFactor":  [
+                                                                               0.952941,
+                                                                               0.964706,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.3
+                                                   },
+                          "name":  "primary"
+                      }
+                  ]
+}

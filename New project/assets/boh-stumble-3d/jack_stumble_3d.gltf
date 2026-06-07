@@ -1,0 +1,714 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "Sphere_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  209,
+                          "bufferView":  0,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  209,
+                          "bufferView":  1,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      208
+                                  ],
+                          "count":  1080,
+                          "bufferView":  2,
+                          "componentType":  5123
+                      },
+                      {
+                          "name":  "Box_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  24,
+                          "bufferView":  3,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  24,
+                          "bufferView":  4,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      23
+                                  ],
+                          "count":  36,
+                          "bufferView":  5,
+                          "componentType":  5123
+                      }
+                  ],
+    "buffers":  [
+                    {
+                        "uri":  "jack_stumble_3d.bin",
+                        "byteLength":  7824
+                    }
+                ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ],
+                       "name":  "Jack"
+                   }
+               ],
+    "bufferViews":  [
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  0,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  2508,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2160,
+                            "byteOffset":  5016,
+                            "target":  34963,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7176,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7464,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  72,
+                            "byteOffset":  7752,
+                            "target":  34963,
+                            "buffer":  0
+                        }
+                    ],
+    "asset":  {
+                  "version":  "2.0",
+                  "generator":  "Codex BOH Stumble Pack"
+              },
+    "meshes":  [
+                   {
+                       "name":  "Jack_sphere|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  8,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|accent",
+                       "primitives":  [
+                                          {
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_sphere|skin",
+                       "primitives":  [
+                                          {
+                                              "material":  5,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_sphere|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|accent_glow",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_sphere|boots",
+                       "primitives":  [
+                                          {
+                                              "material":  7,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|trim",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Jack_box|weapon",
+                       "primitives":  [
+                                          {
+                                              "material":  0,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   }
+               ],
+    "scene":  0,
+    "nodes":  [
+                  {
+                      "extras":  {
+                                     "title":  "Asalto de choque",
+                                     "style":  "party-runner-chibi",
+                                     "source":  "Battle of Heroes"
+                                 },
+                      "name":  "Jack",
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16,
+                                       17
+                                   ]
+                  },
+                  {
+                      "scale":  [
+                                    1.23,
+                                    1.42,
+                                    0.95
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.46,
+                                          0
+                                      ],
+                      "name":  "Jack_Body",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.82,
+                                    0.24,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.55,
+                                          0.52
+                                      ],
+                      "name":  "Jack_ChestBand",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.92,
+                                    0.17,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.02,
+                                          0.54
+                                      ],
+                      "name":  "Jack_Belt",
+                      "mesh":  2
+                  },
+                  {
+                      "scale":  [
+                                    0.84,
+                                    0.92,
+                                    0.82
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.62,
+                                          0.05
+                                      ],
+                      "name":  "Jack_Head",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.92,
+                                    0.34,
+                                    0.86
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.93,
+                                          -0.02
+                                      ],
+                      "name":  "Jack_HairCap",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.5,
+                                    0.11,
+                                    0.07
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.57,
+                                          0.63
+                                      ],
+                      "name":  "Jack_Visor",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          -0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Jack_Arm_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Jack_Arm_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          -1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Jack_Hand_L",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Jack_Hand_R",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Jack_Leg_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Jack_Leg_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Jack_Boot_L",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Jack_Boot_R",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.18,
+                                    0.26,
+                                    0.28
+                                ],
+                      "translation":  [
+                                          0,
+                                          3.13,
+                                          0.08
+                                      ],
+                      "name":  "Jack_HairFront",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.08,
+                                    0.54,
+                                    0.08
+                                ],
+                      "translation":  [
+                                          1.22,
+                                          1.16,
+                                          0.12
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "Jack_WeaponHandle",
+                      "mesh":  8
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.24,
+                                    0.42
+                                ],
+                      "translation":  [
+                                          1.34,
+                                          1.57,
+                                          0.16
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "Jack_WeaponBlade",
+                      "mesh":  9
+                  }
+              ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.33,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.843137,
+                                                                               0.419608,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.28
+                                                   },
+                          "name":  "weapon"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.45,
+                                                       "baseColorFactor":  [
+                                                                               0.411765,
+                                                                               0.847059,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "accent"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.86,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.04
+                                                   },
+                          "name":  "primary"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.42,
+                                                       "baseColorFactor":  [
+                                                                               0.062745,
+                                                                               0.07451,
+                                                                               0.129412,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "trim"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.74,
+                                                       "baseColorFactor":  [
+                                                                               0.760784,
+                                                                               0.227451,
+                                                                               0.482353,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.02
+                                                   },
+                          "name":  "hair"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.96,
+                                                       "baseColorFactor":  [
+                                                                               0.94902,
+                                                                               0.772549,
+                                                                               0.607843,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0
+                                                   },
+                          "name":  "skin"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.3,
+                                                       "baseColorFactor":  [
+                                                                               0.411765,
+                                                                               0.847059,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.05
+                                                   },
+                          "name":  "accent_glow",
+                          "emissiveFactor":  [
+                                                 0.47451,
+                                                 0.905882,
+                                                 1
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.44,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "boots"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.72,
+                                                       "baseColorFactor":  [
+                                                                               0.937255,
+                                                                               0.321569,
+                                                                               0.403922,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "secondary"
+                      }
+                  ]
+}

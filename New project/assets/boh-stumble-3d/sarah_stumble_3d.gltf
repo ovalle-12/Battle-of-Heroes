@@ -1,0 +1,762 @@
+{
+    "accessors":  [
+                      {
+                          "name":  "Sphere_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  209,
+                          "bufferView":  0,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  209,
+                          "bufferView":  1,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Sphere_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      208
+                                  ],
+                          "count":  1080,
+                          "bufferView":  2,
+                          "componentType":  5123
+                      },
+                      {
+                          "name":  "Box_Positions",
+                          "min":  [
+                                      -0.5,
+                                      -0.5,
+                                      -0.5
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      0.5,
+                                      0.5,
+                                      0.5
+                                  ],
+                          "count":  24,
+                          "bufferView":  3,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Normals",
+                          "min":  [
+                                      -1,
+                                      -1,
+                                      -1
+                                  ],
+                          "type":  "VEC3",
+                          "max":  [
+                                      1,
+                                      1,
+                                      1
+                                  ],
+                          "count":  24,
+                          "bufferView":  4,
+                          "componentType":  5126
+                      },
+                      {
+                          "name":  "Box_Indices",
+                          "min":  [
+                                      0
+                                  ],
+                          "type":  "SCALAR",
+                          "max":  [
+                                      23
+                                  ],
+                          "count":  36,
+                          "bufferView":  5,
+                          "componentType":  5123
+                      }
+                  ],
+    "buffers":  [
+                    {
+                        "uri":  "sarah_stumble_3d.bin",
+                        "byteLength":  7824
+                    }
+                ],
+    "scenes":  [
+                   {
+                       "nodes":  [
+                                     0
+                                 ],
+                       "name":  "Sarah"
+                   }
+               ],
+    "bufferViews":  [
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  0,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2508,
+                            "byteOffset":  2508,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  2160,
+                            "byteOffset":  5016,
+                            "target":  34963,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7176,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  288,
+                            "byteOffset":  7464,
+                            "target":  34962,
+                            "buffer":  0
+                        },
+                        {
+                            "byteLength":  72,
+                            "byteOffset":  7752,
+                            "target":  34963,
+                            "buffer":  0
+                        }
+                    ],
+    "asset":  {
+                  "version":  "2.0",
+                  "generator":  "Codex BOH Stumble Pack"
+              },
+    "meshes":  [
+                   {
+                       "name":  "Sarah_sphere|primary",
+                       "primitives":  [
+                                          {
+                                              "material":  2,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|secondary",
+                       "primitives":  [
+                                          {
+                                              "material":  8,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|accent",
+                       "primitives":  [
+                                          {
+                                              "material":  1,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_sphere|skin",
+                       "primitives":  [
+                                          {
+                                              "material":  5,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_sphere|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|accent_glow",
+                       "primitives":  [
+                                          {
+                                              "material":  6,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_sphere|boots",
+                       "primitives":  [
+                                          {
+                                              "material":  7,
+                                              "attributes":  {
+                                                                 "NORMAL":  1,
+                                                                 "POSITION":  0
+                                                             },
+                                              "indices":  2
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|hair",
+                       "primitives":  [
+                                          {
+                                              "material":  4,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|trim",
+                       "primitives":  [
+                                          {
+                                              "material":  3,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   },
+                   {
+                       "name":  "Sarah_box|weapon",
+                       "primitives":  [
+                                          {
+                                              "material":  0,
+                                              "attributes":  {
+                                                                 "NORMAL":  4,
+                                                                 "POSITION":  3
+                                                             },
+                                              "indices":  5
+                                          }
+                                      ]
+                   }
+               ],
+    "scene":  0,
+    "nodes":  [
+                  {
+                      "extras":  {
+                                     "title":  "Cazadora de plasma",
+                                     "style":  "party-runner-chibi",
+                                     "source":  "Battle of Heroes"
+                                 },
+                      "name":  "Sarah",
+                      "children":  [
+                                       1,
+                                       2,
+                                       3,
+                                       4,
+                                       5,
+                                       6,
+                                       7,
+                                       8,
+                                       9,
+                                       10,
+                                       11,
+                                       12,
+                                       13,
+                                       14,
+                                       15,
+                                       16,
+                                       17,
+                                       18,
+                                       19
+                                   ]
+                  },
+                  {
+                      "scale":  [
+                                    1.15,
+                                    1.38,
+                                    0.92
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.46,
+                                          0
+                                      ],
+                      "name":  "Sarah_Body",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.74,
+                                    0.24,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.55,
+                                          0.52
+                                      ],
+                      "name":  "Sarah_ChestBand",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.84,
+                                    0.17,
+                                    0.1
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.02,
+                                          0.54
+                                      ],
+                      "name":  "Sarah_Belt",
+                      "mesh":  2
+                  },
+                  {
+                      "scale":  [
+                                    0.82,
+                                    0.9,
+                                    0.8
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.62,
+                                          0.05
+                                      ],
+                      "name":  "Sarah_Head",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.86,
+                                    0.34,
+                                    0.8
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.96,
+                                          -0.02
+                                      ],
+                      "name":  "Sarah_HairCap",
+                      "mesh":  4
+                  },
+                  {
+                      "scale":  [
+                                    0.56,
+                                    0.11,
+                                    0.07
+                                ],
+                      "translation":  [
+                                          0,
+                                          2.57,
+                                          0.63
+                                      ],
+                      "name":  "Sarah_Visor",
+                      "mesh":  5
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          -0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Sarah_Arm_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.28,
+                                    0.82,
+                                    0.3
+                                ],
+                      "translation":  [
+                                          0.84,
+                                          1.72,
+                                          0
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Sarah_Arm_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          -1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Sarah_Hand_L",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.19,
+                                    0.19,
+                                    0.19
+                                ],
+                      "translation":  [
+                                          1.11,
+                                          1.03,
+                                          0.13
+                                      ],
+                      "name":  "Sarah_Hand_R",
+                      "mesh":  3
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Sarah_Leg_L",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.32,
+                                    0.83,
+                                    0.34
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.62,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.034899,
+                                       0.999391
+                                   ],
+                      "name":  "Sarah_Leg_R",
+                      "mesh":  0
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          -0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Sarah_Boot_L",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.39,
+                                    0.23,
+                                    0.52
+                                ],
+                      "translation":  [
+                                          0.38,
+                                          0.13,
+                                          0.19
+                                      ],
+                      "name":  "Sarah_Boot_R",
+                      "mesh":  6
+                  },
+                  {
+                      "scale":  [
+                                    0.18,
+                                    0.54,
+                                    0.18
+                                ],
+                      "translation":  [
+                                          -0.56,
+                                          2.48,
+                                          0.04
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       0.104528,
+                                       0.994522
+                                   ],
+                      "name":  "Sarah_HairLeft",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.12,
+                                    0.46,
+                                    0.12
+                                ],
+                      "translation":  [
+                                          0.48,
+                                          2.44,
+                                          0.02
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.121869,
+                                       0.992546
+                                   ],
+                      "name":  "Sarah_HairRight",
+                      "mesh":  7
+                  },
+                  {
+                      "scale":  [
+                                    0.18,
+                                    0.44,
+                                    0.16
+                                ],
+                      "translation":  [
+                                          0,
+                                          1.78,
+                                          -0.5
+                                      ],
+                      "rotation":  [
+                                       0.224951,
+                                       0,
+                                       0,
+                                       0.97437
+                                   ],
+                      "name":  "Sarah_Scarf",
+                      "mesh":  1
+                  },
+                  {
+                      "scale":  [
+                                    0.06,
+                                    0.48,
+                                    0.06
+                                ],
+                      "translation":  [
+                                          1.18,
+                                          1.18,
+                                          0.1
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Sarah_WeaponHandle",
+                      "mesh":  8
+                  },
+                  {
+                      "scale":  [
+                                    0.1,
+                                    0.4,
+                                    0.12
+                                ],
+                      "translation":  [
+                                          1.28,
+                                          1.52,
+                                          0.18
+                                      ],
+                      "rotation":  [
+                                       0,
+                                       0,
+                                       -0.156434,
+                                       0.987688
+                                   ],
+                      "name":  "Sarah_WeaponBlade",
+                      "mesh":  9
+                  }
+              ],
+    "materials":  [
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.22,
+                                                       "baseColorFactor":  [
+                                                                               0.87451,
+                                                                               0.988235,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.2
+                                                   },
+                          "name":  "weapon"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.38,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.862745,
+                                                                               0.415686,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.18
+                                                   },
+                          "name":  "accent"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.88,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.03
+                                                   },
+                          "name":  "primary"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.42,
+                                                       "baseColorFactor":  [
+                                                                               0.066667,
+                                                                               0.07451,
+                                                                               0.137255,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "trim"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.72,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.352941,
+                                                                               0.713725,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.03
+                                                   },
+                          "name":  "hair"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.96,
+                                                       "baseColorFactor":  [
+                                                                               0.956863,
+                                                                               0.772549,
+                                                                               0.631373,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0
+                                                   },
+                          "name":  "skin"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.26,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.862745,
+                                                                               0.415686,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "accent_glow",
+                          "emissiveFactor":  [
+                                                 1,
+                                                 0.490196,
+                                                 0.768627
+                                             ]
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.44,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               1,
+                                                                               1,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.12
+                                                   },
+                          "name":  "boots"
+                      },
+                      {
+                          "pbrMetallicRoughness":  {
+                                                       "roughnessFactor":  0.72,
+                                                       "baseColorFactor":  [
+                                                                               1,
+                                                                               0.431373,
+                                                                               0.541176,
+                                                                               1
+                                                                           ],
+                                                       "metallicFactor":  0.08
+                                                   },
+                          "name":  "secondary"
+                      }
+                  ]
+}

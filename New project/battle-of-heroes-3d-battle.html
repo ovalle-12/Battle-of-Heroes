@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle of Heroes 3D | Battle Prototype</title>
+  <style>
+    :root {
+      --bg-0: #03060f;
+      --bg-1: #0a1730;
+      --bg-2: #10284e;
+      --panel: rgba(8, 14, 28, 0.82);
+      --line: rgba(150, 216, 255, 0.18);
+      --text: #eef4ff;
+      --muted: #9eb1d9;
+      --gold: #ffca59;
+      --cyan: #63dcff;
+      --blue: #5d84ff;
+      --red: #ff6d63;
+      --green: #77ffb2;
+      --shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(93, 132, 255, 0.2), transparent 24%),
+        radial-gradient(circle at 80% 10%, rgba(99, 220, 255, 0.14), transparent 24%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 44%, #050913 100%);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      width: min(1600px, calc(100vw - 24px));
+      margin: 12px auto;
+      height: calc(100vh - 24px);
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 20%),
+        var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .label {
+      margin: 0 0 6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+    }
+
+    h1, h2, h3, .hero-btn {
+      margin: 0;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      line-height: 0.92;
+    }
+
+    .muted { color: var(--muted); line-height: 1.45; }
+
+    .hero-list { display: grid; gap: 10px; }
+
+    .hero-btn {
+      width: 100%;
+      padding: 14px 14px 12px;
+      text-align: left;
+      color: var(--text);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .hero-btn:hover,
+    .hero-btn.is-active {
+      transform: translateY(-2px);
+      border-color: rgba(99, 220, 255, 0.42);
+      background: rgba(99, 220, 255, 0.12);
+    }
+
+    .hero-btn span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .info-card,
+    .control-card,
+    .status-card {
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .ability-grid { display: grid; gap: 10px; margin-top: 10px; }
+
+    .ability {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .ability strong { display: block; }
+    .ability p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+
+    .battle { position: relative; padding: 12px; }
+
+    .hud-top {
+      position: absolute;
+      inset: 18px 18px auto 18px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      min-width: 180px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(6, 12, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      box-shadow: 0 0 18px rgba(99, 220, 255, 0.3);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #10284e, #08101f 52%, #091220);
+      cursor: crosshair;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 14px;
+      align-items: end;
+      pointer-events: none;
+    }
+
+    .minimap,
+    .combat-log,
+    .ability-hud {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(6, 12, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .minimap canvas {
+      height: auto;
+      border-radius: 12px;
+      background: rgba(10, 18, 34, 0.95);
+      cursor: default;
+    }
+
+    .combat-log p { margin: 6px 0 0; color: var(--muted); }
+    .ability-hud { display: grid; gap: 10px; }
+    .ability-row { display: grid; gap: 4px; }
+
+    .ability-row strong {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .tiny { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 1180px) {
+      .shell { grid-template-columns: 1fr; height: auto; }
+      .battle { height: min(78vh, 900px); }
+    }
+
+    @media (max-width: 760px) {
+      body { overflow: auto; }
+      .shell { width: min(100vw - 12px, 100%); margin: 6px auto; }
+      .hud-bottom { grid-template-columns: 1fr; }
+      .hud-top { position: static; margin: 0 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <aside class="panel sidebar">
+      <section>
+        <p class="label">Proyecto secreto</p>
+        <h1>Battle of Heroes 3D</h1>
+        <p class="muted">Arena grande, combate tipo hero-shooter y poderes por personaje. Esta version ya es una base jugable para seguir escalando.</p>
+      </section>
+
+      <section class="info-card">
+        <p class="label">Heroes</p>
+        <div class="hero-list" id="hero-list"></div>
+      </section>
+
+      <section class="status-card">
+        <p class="label">Heroe actual</p>
+        <h2 id="hero-name">Jack</h2>
+        <p class="muted" id="hero-summary">Vanguardia de choque con espada y salto de impacto.</p>
+        <div class="ability-grid" id="hero-abilities"></div>
+      </section>
+
+      <section class="control-card">
+        <p class="label">Controles</p>
+        <p class="muted">`WASD` mover, mouse apuntar, click izquierdo atacar, `Shift` dash, `Espacio` super, `Q` gadget.</p>
+      </section>
+
+      <section class="control-card">
+        <p class="label">Objetivo</p>
+        <p class="muted">Derrota al enemigo, recoge celdas de energia y usa la cobertura. El mapa es mas grande que la pantalla y la camara te sigue.</p>
+      </section>
+    </aside>
+
+    <section class="panel battle">
+      <div class="hud-top">
+        <div class="hud-chip">
+          <p class="label">Jugador</p>
+          <strong id="player-hud-name">Jack</strong>
+          <div class="bar"><span id="player-health-bar" style="width: 100%"></span></div>
+          <p class="tiny" id="player-health-text">4200 / 4200</p>
+        </div>
+        <div class="hud-chip">
+          <p class="label">Enemigo</p>
+          <strong id="enemy-hud-name">B.L.A.C.K 2.0</strong>
+          <div class="bar"><span id="enemy-health-bar" style="width: 100%"></span></div>
+          <p class="tiny" id="enemy-health-text">4800 / 4800</p>
+        </div>
+      </div>
+
+      <canvas id="game" width="1280" height="760"></canvas>
+
+      <div class="hud-bottom">
+        <div class="minimap">
+          <p class="label">Mapa tactico</p>
+          <canvas id="minimap" width="180" height="120"></canvas>
+        </div>
+
+        <div class="combat-log">
+          <p class="label">Combate</p>
+          <strong id="log-title">Arena iniciada</strong>
+          <p id="log-text">Jack entra a la zona orbital. Elimina al rival y domina la ruta de guerra.</p>
+        </div>
+
+        <div class="ability-hud">
+          <div class="ability-row">
+            <strong><span>Ataque</span><span id="attack-status">Listo</span></strong>
+            <div class="bar"><span id="attack-bar" style="width: 100%"></span></div>
+          </div>
+          <div class="ability-row">
+            <strong><span>Dash</span><span id="dash-status">Listo</span></strong>
+            <div class="bar"><span id="dash-bar" style="width: 100%"></span></div>
+          </div>
+          <div class="ability-row">
+            <strong><span>Super</span><span id="super-status">0%</span></strong>
+            <div class="bar"><span id="super-bar" style="width: 0%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const minimap = document.getElementById("minimap");
+    const miniCtx = minimap.getContext("2d");
+
+    const ui = {
+      heroList: document.getElementById("hero-list"),
+      heroName: document.getElementById("hero-name"),
+      heroSummary: document.getElementById("hero-summary"),
+      heroAbilities: document.getElementById("hero-abilities"),
+      playerHudName: document.getElementById("player-hud-name"),
+      enemyHudName: document.getElementById("enemy-hud-name"),
+      playerHealthBar: document.getElementById("player-health-bar"),
+      enemyHealthBar: document.getElementById("enemy-health-bar"),
+      playerHealthText: document.getElementById("player-health-text"),
+      enemyHealthText: document.getElementById("enemy-health-text"),
+      attackStatus: document.getElementById("attack-status"),
+      dashStatus: document.getElementById("dash-status"),
+      superStatus: document.getElementById("super-status"),
+      attackBar: document.getElementById("attack-bar"),
+      dashBar: document.getElementById("dash-bar"),
+      superBar: document.getElementById("super-bar"),
+      logTitle: document.getElementById("log-title"),
+      logText: document.getElementById("log-text")
+    };
+
+    const WORLD = { width: 2800, height: 1800 };
+    const keys = new Set();
+    const mouse = { x: canvas.width / 2, y: canvas.height / 2, down: false };
+
+    const heroes = {
+      Jack: {
+        name: "Jack",
+        title: "Vanguardia de choque",
+        summary: "Espadachin frontal. Corta cerca, dasha agresivo y su super cae con impacto.",
+        color: "#5fe0ff",
+        attackCooldown: 0.44,
+        speed: 268,
+        radius: 24,
+        maxHp: 4200,
+        attack: { type: "slash", range: 118, arc: 1.32, damage: 720 },
+        dash: { cooldown: 3.8, distance: 150, speed: 780 },
+        super: { need: 100, type: "slam", radius: 142, damage: 1380 },
+        gadget: "Pulso que empuja rivales cercanos."
+      },
+      Sarah: {
+        name: "Sarah",
+        title: "Cazadora de plasma",
+        summary: "Dispara rafagas precisas y su super invoca una lluvia de plasma en zona.",
+        color: "#ff78bc",
+        attackCooldown: 0.62,
+        speed: 290,
+        radius: 22,
+        maxHp: 3600,
+        attack: { type: "burst", bullets: 3, spread: 0.16, speed: 620, range: 520, damage: 340, size: 7 },
+        dash: { cooldown: 3.2, distance: 130, speed: 820 },
+        super: { need: 100, type: "rain", radius: 160, damage: 260, waves: 7 },
+        gadget: "Retro-salto corto con recarga rapida."
+      },
+      "R.E.D": {
+        name: "R.E.D",
+        title: "Droide de asalto",
+        summary: "Controla distancia con disparos pesados y un rayo super que atraviesa la ruta.",
+        color: "#ff7866",
+        attackCooldown: 0.72,
+        speed: 248,
+        radius: 25,
+        maxHp: 4600,
+        attack: { type: "cannon", bullets: 1, spread: 0, speed: 700, range: 640, damage: 680, size: 11 },
+        dash: { cooldown: 4.6, distance: 120, speed: 720 },
+        super: { need: 100, type: "beam", width: 54, range: 760, damage: 1720 },
+        gadget: "Escudo breve que reduce danio recibido."
+      },
+      Lucas: {
+        name: "Lucas",
+        title: "Piloto inseparable",
+        summary: "Movil, tecnico y traicionero. Sus tiros rebotan y el super llama un dron aliado.",
+        color: "#77ffb2",
+        attackCooldown: 0.58,
+        speed: 302,
+        radius: 21,
+        maxHp: 3500,
+        attack: { type: "ricochet", bullets: 2, spread: 0.12, speed: 560, range: 460, damage: 290, size: 8, bounces: 2 },
+        dash: { cooldown: 2.8, distance: 150, speed: 900 },
+        super: { need: 100, type: "drone", duration: 10, damage: 210, interval: 0.75 },
+        gadget: "Marca radar para revelar y frenar al rival."
+      }
+    };
+
+    const obstacles = [
+      { x: 340, y: 240, w: 260, h: 120, type: "wall" },
+      { x: 760, y: 180, w: 160, h: 300, type: "wall" },
+      { x: 1090, y: 360, w: 420, h: 130, type: "bush" },
+      { x: 1620, y: 220, w: 210, h: 240, type: "wall" },
+      { x: 2060, y: 310, w: 360, h: 150, type: "bush" },
+      { x: 540, y: 760, w: 240, h: 260, type: "wall" },
+      { x: 980, y: 860, w: 280, h: 200, type: "bush" },
+      { x: 1450, y: 760, w: 360, h: 120, type: "wall" },
+      { x: 1960, y: 760, w: 250, h: 250, type: "wall" },
+      { x: 2300, y: 980, w: 260, h: 150, type: "bush" },
+      { x: 320, y: 1290, w: 320, h: 130, type: "bush" },
+      { x: 820, y: 1280, w: 180, h: 260, type: "wall" },
+      { x: 1180, y: 1240, w: 420, h: 140, type: "wall" },
+      { x: 1740, y: 1290, w: 340, h: 180, type: "bush" },
+      { x: 2250, y: 1320, w: 300, h: 200, type: "wall" }
+    ];
+
+    let state = {};
+    let lastTime = 0;
+
+    function resetGame(heroName = "Jack") {
+      const hero = heroes[heroName];
+      state = {
+        camera: { x: 0, y: 0 },
+        heroName,
+        player: createFighter(hero, 420, 420, false),
+        enemy: createFighter(createEnemyHero(heroName), 2320, 1340, true),
+        projectiles: [],
+        effects: [],
+        pickups: createPickups(),
+        drones: [],
+        time: 0,
+        log: {
+          title: "Arena iniciada",
+          text: `${hero.name} entra a la zona orbital. Usa cobertura, presiona con poderes y reclama energia.`
+        }
+      };
+      updateSidebar(heroName);
+      updateHud();
+    }
+
+    function createEnemyHero(playerHero) {
+      return playerHero === "R.E.D" ? heroes.Sarah : heroes["R.E.D"];
+    }
+
+    function createPickups() {
+      return [
+        { x: 660, y: 560, radius: 18, taken: false },
+        { x: 1350, y: 620, radius: 18, taken: false },
+        { x: 2030, y: 520, radius: 18, taken: false },
+        { x: 940, y: 1110, radius: 18, taken: false },
+        { x: 1610, y: 1080, radius: 18, taken: false },
+        { x: 2180, y: 1420, radius: 18, taken: false }
+      ];
+    }
+
+    function createFighter(template, x, y, isAi) {
+      return {
+        template,
+        name: template.name,
+        title: template.title,
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        radius: template.radius,
+        maxHp: template.maxHp,
+        hp: template.maxHp,
+        speed: template.speed,
+        angle: 0,
+        attackCooldown: 0,
+        dashCooldown: 0,
+        dashTimer: 0,
+        dashAngle: 0,
+        superCharge: 0,
+        shieldTimer: 0,
+        slowTimer: 0,
+        damageBoost: 0,
+        superActive: null,
+        regenTimer: 0,
+        gadgetLock: 0,
+        isAi
+      };
+    }
+
+    function updateSidebar(heroName) {
+      const hero = heroes[heroName];
+      ui.heroName.textContent = `${hero.name}`;
+      ui.heroSummary.textContent = hero.summary;
+      ui.heroAbilities.innerHTML = `
+        <article class="ability">
+          <strong>Ataque basico</strong>
+          <p>${describeAttack(hero)}</p>
+        </article>
+        <article class="ability">
+          <strong>Dash</strong>
+          <p>Reposicion agresiva o escape rapido. Recarga: ${hero.dash.cooldown.toFixed(1)}s.</p>
+        </article>
+        <article class="ability">
+          <strong>Super</strong>
+          <p>${describeSuper(hero)}</p>
+        </article>
+        <article class="ability">
+          <strong>Gadget</strong>
+          <p>${hero.gadget}</p>
+        </article>
+      `;
+      document.querySelectorAll(".hero-btn").forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.hero === heroName);
+      });
+    }
+
+    function describeAttack(hero) {
+      if (hero.attack.type === "slash") return "Tajo frontal ancho con mucho burst a corta distancia.";
+      if (hero.attack.type === "burst") return "Rafaga de tres tiros que premia buen aim y media distancia.";
+      if (hero.attack.type === "cannon") return "Disparo pesado de alto dano y gran alcance.";
+      return "Doble disparo con rebote para pelear entre paredes y esquinas.";
+    }
+
+    function describeSuper(hero) {
+      if (hero.super.type === "slam") return "Salto con impacto de area que destruye peleas cerradas.";
+      if (hero.super.type === "rain") return "Bombardeo de plasma en una zona amplia.";
+      if (hero.super.type === "beam") return "Rayo lineal devastador que limpia la ruta.";
+      return "Llama un dron aliado temporal para presion sostenida.";
+    }
+
+    function buildHeroList() {
+      ui.heroList.innerHTML = Object.values(heroes).map((hero) => `
+        <button class="hero-btn" type="button" data-hero="${hero.name}">
+          ${hero.name}
+          <span>${hero.title}</span>
+        </button>
+      `).join("");
+      ui.heroList.querySelectorAll("[data-hero]").forEach((button) => {
+        button.addEventListener("click", () => resetGame(button.dataset.hero));
+      });
+    }
+
+    function setLog(title, text) {
+      state.log.title = title;
+      state.log.text = text;
+      ui.logTitle.textContent = title;
+      ui.logText.textContent = text;
+    }
+
+    function loop(timestamp) {
+      const delta = Math.min((timestamp - lastTime) / 1000 || 0, 0.033);
+      lastTime = timestamp;
+      state.time += delta;
+      update(delta);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    function update(delta) {
+      const { player, enemy } = state;
+      updateFighter(player, delta, getPlayerInput());
+      updateFighter(enemy, delta, getAiInput(delta, enemy, player));
+      updateProjectiles(delta);
+      updateEffects(delta);
+      updateDrones(delta);
+      updatePickups(player);
+      updatePickups(enemy);
+      updateCamera(delta);
+      resolveRespawn();
+      updateHud();
+    }
+
+    function getPlayerInput() {
+      const movement = { x: 0, y: 0 };
+      if (keys.has("w")) movement.y -= 1;
+      if (keys.has("s")) movement.y += 1;
+      if (keys.has("a")) movement.x -= 1;
+      if (keys.has("d")) movement.x += 1;
+      const worldMouseX = mouse.x + state.camera.x;
+      const worldMouseY = mouse.y + state.camera.y;
+      return {
+        movement,
+        angle: Math.atan2(worldMouseY - state.player.y, worldMouseX - state.player.x),
+        attack: mouse.down,
+        dash: keys.has("shift"),
+        super: keys.has(" "),
+        gadget: keys.has("q")
+      };
+    }
+
+    function getAiInput(delta, fighter, target) {
+      const dx = target.x - fighter.x;
+      const dy = target.y - fighter.y;
+      const distance = Math.hypot(dx, dy);
+      const desired = { x: 0, y: 0 };
+      const attackRange = fighter.template.attack.range || 130;
+
+      if (distance > attackRange * 0.85) {
+        desired.x = dx;
+        desired.y = dy;
+      } else if (distance < attackRange * 0.5 && fighter.template.attack.type !== "slash") {
+        desired.x = -dx;
+        desired.y = -dy;
+      }
+
+      if (fighter.hp < fighter.maxHp * 0.38 && fighter.dashCooldown <= 0) {
+        desired.x = -dx;
+        desired.y = -dy;
+      }
+
+      fighter.aiPulse = (fighter.aiPulse || 0) + delta;
+      return {
+        movement: desired,
+        angle: Math.atan2(dy, dx),
+        attack: lineOfSight(fighter.x, fighter.y, target.x, target.y) || distance < 140,
+        dash: fighter.dashCooldown <= 0 && (distance < 120 || (fighter.hp < fighter.maxHp * 0.35 && distance < 260)),
+        super: fighter.superCharge >= 100 && (distance < 240 || lineOfSight(fighter.x, fighter.y, target.x, target.y)),
+        gadget: fighter.template.name === "R.E.D"
+          ? fighter.hp < fighter.maxHp * 0.45 && fighter.shieldTimer <= 0
+          : fighter.template.name === "Lucas"
+            ? distance < 260 && target.slowTimer <= 0
+            : false
+      };
+    }
+
+    function updateFighter(fighter, delta, input) {
+      fighter.attackCooldown = Math.max(0, fighter.attackCooldown - delta);
+      fighter.dashCooldown = Math.max(0, fighter.dashCooldown - delta);
+      fighter.regenTimer = Math.max(0, fighter.regenTimer - delta);
+      fighter.shieldTimer = Math.max(0, fighter.shieldTimer - delta);
+      fighter.slowTimer = Math.max(0, fighter.slowTimer - delta);
+
+      if (fighter.hp <= 0) {
+        fighter.vx = 0;
+        fighter.vy = 0;
+        return;
+      }
+
+      if (fighter.regenTimer <= 0 && fighter.hp > 0) {
+        fighter.hp = Math.min(fighter.maxHp, fighter.hp + 120 * delta);
+      }
+
+      fighter.angle = input.angle;
+      const movement = normalize(input.movement.x, input.movement.y);
+      const speedScale = fighter.slowTimer > 0 ? 0.72 : 1;
+
+      if (fighter.dashTimer > 0) {
+        fighter.dashTimer -= delta;
+        fighter.vx = Math.cos(fighter.dashAngle) * fighter.template.dash.speed;
+        fighter.vy = Math.sin(fighter.dashAngle) * fighter.template.dash.speed;
+      } else {
+        fighter.vx = movement.x * fighter.speed * speedScale;
+        fighter.vy = movement.y * fighter.speed * speedScale;
+      }
+
+      fighter.x += fighter.vx * delta;
+      fighter.y += fighter.vy * delta;
+      keepInsideWorld(fighter);
+      collideWithObstacles(fighter);
+
+      if (input.attack && fighter.attackCooldown <= 0) fireAttack(fighter);
+      if (input.dash && fighter.dashCooldown <= 0) triggerDash(fighter);
+      if (input.super && fighter.superCharge >= 100) triggerSuper(fighter);
+      if (input.gadget) triggerGadget(fighter);
+    }
+
+    function fireAttack(fighter) {
+      const attack = fighter.template.attack;
+      fighter.attackCooldown = fighter.template.attackCooldown;
+
+      if (attack.type === "slash") {
+        state.effects.push({ type: "arc", x: fighter.x, y: fighter.y, angle: fighter.angle, range: attack.range, arc: attack.arc, color: fighter.template.color, timer: 0.18 });
+        const target = fighter.isAi ? state.player : state.enemy;
+        const distance = Math.hypot(target.x - fighter.x, target.y - fighter.y);
+        const angleDelta = angleDiff(fighter.angle, Math.atan2(target.y - fighter.y, target.x - fighter.x));
+        if (distance <= attack.range && Math.abs(angleDelta) <= attack.arc / 2 && lineOfSight(fighter.x, fighter.y, target.x, target.y)) {
+          applyDamage(target, attack.damage + fighter.damageBoost * 90, fighter.name);
+          fighter.superCharge = Math.min(100, fighter.superCharge + 20);
+        }
+        return;
+      }
+
+      const count = attack.bullets || 1;
+      for (let index = 0; index < count; index += 1) {
+        const spreadCenter = count === 1 ? 0 : (index - (count - 1) / 2) * attack.spread;
+        state.projectiles.push({
+          owner: fighter,
+          x: fighter.x + Math.cos(fighter.angle) * (fighter.radius + 10),
+          y: fighter.y + Math.sin(fighter.angle) * (fighter.radius + 10),
+          angle: fighter.angle + spreadCenter,
+          speed: attack.speed,
+          range: attack.range,
+          traveled: 0,
+          damage: attack.damage + fighter.damageBoost * 40,
+          size: attack.size,
+          color: fighter.template.color,
+          bounces: attack.bounces || 0
+        });
+      }
+    }
+
+    function triggerDash(fighter) {
+      fighter.dashCooldown = fighter.template.dash.cooldown;
+      fighter.dashTimer = fighter.template.dash.distance / fighter.template.dash.speed;
+      fighter.dashAngle = fighter.angle;
+      state.effects.push({ type: "dash", x: fighter.x, y: fighter.y, color: fighter.template.color, timer: 0.22 });
+    }
+
+    function triggerSuper(fighter) {
+      const target = fighter.isAi ? state.player : state.enemy;
+      fighter.superCharge = 0;
+
+      if (fighter.template.super.type === "slam") {
+        const hitX = fighter.x + Math.cos(fighter.angle) * 96;
+        const hitY = fighter.y + Math.sin(fighter.angle) * 96;
+        state.effects.push({ type: "slam", x: hitX, y: hitY, radius: fighter.template.super.radius, color: fighter.template.color, timer: 0.5 });
+        if (Math.hypot(target.x - hitX, target.y - hitY) < fighter.template.super.radius) {
+          applyDamage(target, fighter.template.super.damage + fighter.damageBoost * 110, fighter.name);
+        }
+        setLog("Super: Impacto orbital", `${fighter.name} revienta el suelo con una caida de guerra.`);
+      } else if (fighter.template.super.type === "rain") {
+        for (let wave = 0; wave < fighter.template.super.waves; wave += 1) {
+          state.effects.push({
+            type: "rain",
+            x: target.x + Math.cos(wave * 0.9) * randomRange(20, fighter.template.super.radius - 10),
+            y: target.y + Math.sin(wave * 1.2) * randomRange(20, fighter.template.super.radius - 10),
+            radius: 46,
+            color: fighter.template.color,
+            delay: wave * 0.12,
+            timer: 1.05,
+            source: fighter.name
+          });
+        }
+        setLog("Super: Lluvia de plasma", `${fighter.name} sella una zona entera con bombardeo energético.`);
+      } else if (fighter.template.super.type === "beam") {
+        state.effects.push({
+          type: "beam",
+          x: fighter.x,
+          y: fighter.y,
+          angle: fighter.angle,
+          range: fighter.template.super.range,
+          width: fighter.template.super.width,
+          color: fighter.template.color,
+          timer: 0.35
+        });
+        if (distanceToSegment(target.x, target.y, fighter.x, fighter.y, fighter.x + Math.cos(fighter.angle) * fighter.template.super.range, fighter.y + Math.sin(fighter.angle) * fighter.template.super.range) <= fighter.template.super.width / 2 && lineOfSight(fighter.x, fighter.y, target.x, target.y)) {
+          applyDamage(target, fighter.template.super.damage + fighter.damageBoost * 120, fighter.name);
+        }
+        setLog("Super: War Beam", `${fighter.name} abre un rayo brutal sobre la ruta de guerra.`);
+      } else if (fighter.template.super.type === "drone") {
+        state.drones.push({
+          owner: fighter,
+          x: fighter.x + 30,
+          y: fighter.y - 40,
+          timer: fighter.template.super.duration,
+          fireTimer: 0
+        });
+        setLog("Super: Drone wing", `${fighter.name} llama apoyo aéreo para presion continua.`);
+      }
+    }
+
+    function triggerGadget(fighter) {
+      if (fighter.gadgetLock > state.time) return;
+      fighter.gadgetLock = state.time + 6;
+      const target = fighter.isAi ? state.player : state.enemy;
+
+      if (fighter.template.name === "R.E.D") {
+        fighter.shieldTimer = 2.2;
+        setLog("Gadget: Escudo de asalto", "R.E.D reduce el dano mientras avanza.");
+      } else if (fighter.template.name === "Lucas") {
+        if (Math.hypot(target.x - fighter.x, target.y - fighter.y) < 280) {
+          target.slowTimer = 2;
+          state.effects.push({ type: "ping", x: target.x, y: target.y, radius: 60, color: fighter.template.color, timer: 0.45 });
+          setLog("Gadget: Radar lock", "Lucas marca al rival y le corta el ritmo.");
+        }
+      } else if (fighter.template.name === "Jack") {
+        state.effects.push({ type: "pulse", x: fighter.x, y: fighter.y, radius: 110, color: fighter.template.color, timer: 0.3 });
+        if (Math.hypot(target.x - fighter.x, target.y - fighter.y) < 110) applyDamage(target, 280, fighter.name);
+        setLog("Gadget: Pulso de choque", "Jack abre espacio con un empuje frontal.");
+      } else if (fighter.template.name === "Sarah") {
+        fighter.dashCooldown = 0;
+        triggerDash(fighter);
+        setLog("Gadget: Retro-salto", "Sarah reacomoda la pelea y recupera angulo.");
+      }
+    }
+
+    function updateProjectiles(delta) {
+      state.projectiles = state.projectiles.filter((projectile) => {
+        projectile.x += Math.cos(projectile.angle) * projectile.speed * delta;
+        projectile.y += Math.sin(projectile.angle) * projectile.speed * delta;
+        projectile.traveled += projectile.speed * delta;
+
+        if (projectile.x < 0 || projectile.x > WORLD.width || projectile.y < 0 || projectile.y > WORLD.height) return false;
+
+        let bounced = false;
+        for (const obstacle of obstacles) {
+          if (obstacle.type !== "wall") continue;
+          if (circleRect(projectile.x, projectile.y, projectile.size, obstacle)) {
+            if (projectile.bounces > 0) {
+              projectile.bounces -= 1;
+              projectile.angle = reflectProjectile(projectile, obstacle);
+              bounced = true;
+              break;
+            }
+            return false;
+          }
+        }
+        if (bounced) return true;
+
+        const target = projectile.owner === state.player ? state.enemy : state.player;
+        if (Math.hypot(target.x - projectile.x, target.y - projectile.y) <= target.radius + projectile.size) {
+          applyDamage(target, projectile.damage, projectile.owner.name);
+          projectile.owner.superCharge = Math.min(100, projectile.owner.superCharge + 12);
+          state.effects.push({ type: "hit", x: projectile.x, y: projectile.y, radius: 24, color: projectile.color, timer: 0.18 });
+          return false;
+        }
+
+        return projectile.traveled < projectile.range;
+      });
+    }
+
+    function updateEffects(delta) {
+      state.effects = state.effects.filter((effect) => {
+        if (effect.delay) {
+          effect.delay -= delta;
+          return true;
+        }
+
+        effect.timer -= delta;
+        if (effect.type === "rain" && !effect.applied) {
+          [state.player, state.enemy].forEach((fighter) => {
+            if (Math.hypot(fighter.x - effect.x, fighter.y - effect.y) <= effect.radius) {
+              applyDamage(fighter, 260, effect.source || "Sarah");
+            }
+          });
+          effect.applied = true;
+        }
+        return effect.timer > 0;
+      });
+    }
+
+    function updateDrones(delta) {
+      state.drones = state.drones.filter((drone) => {
+        drone.timer -= delta;
+        drone.fireTimer -= delta;
+        const target = drone.owner === state.player ? state.enemy : state.player;
+        const orbitAngle = state.time * 2.8;
+        drone.x = drone.owner.x + Math.cos(orbitAngle) * 52;
+        drone.y = drone.owner.y - 44 + Math.sin(orbitAngle) * 18;
+        if (drone.fireTimer <= 0 && lineOfSight(drone.x, drone.y, target.x, target.y)) {
+          drone.fireTimer = drone.owner.template.super.interval;
+          state.projectiles.push({
+            owner: drone.owner,
+            x: drone.x,
+            y: drone.y,
+            angle: Math.atan2(target.y - drone.y, target.x - drone.x),
+            speed: 660,
+            range: 520,
+            traveled: 0,
+            damage: drone.owner.template.super.damage,
+            size: 6,
+            color: "#dffcff",
+            bounces: 0
+          });
+        }
+        return drone.timer > 0;
+      });
+    }
+
+    function updatePickups(fighter) {
+      for (const pickup of state.pickups) {
+        if (pickup.taken) continue;
+        if (Math.hypot(fighter.x - pickup.x, fighter.y - pickup.y) <= fighter.radius + pickup.radius) {
+          pickup.taken = true;
+          fighter.damageBoost += 1;
+          fighter.hp = Math.min(fighter.maxHp, fighter.hp + 420);
+          setLog("Energia absorbida", `${fighter.name} recoge una celda y sube su potencia.`);
+        }
+      }
+    }
+
+    function applyDamage(target, amount, source) {
+      if (target.hp <= 0) return;
+      const mitigated = target.shieldTimer > 0 ? amount * 0.55 : amount;
+      target.hp = Math.max(0, target.hp - mitigated);
+      target.regenTimer = 3.2;
+      state.effects.push({ type: "damage", x: target.x, y: target.y - target.radius - 20, text: `-${Math.round(mitigated)}`, timer: 0.55 });
+      if (target.hp <= 0) {
+        setLog("Eliminacion", `${source} elimina a ${target.name}. Reiniciando el duelo...`);
+        target.respawnAt = state.time + 2.2;
+      }
+    }
+
+    function resolveRespawn() {
+      [state.player, state.enemy].forEach((fighter, index) => {
+        if (fighter.hp > 0 || !fighter.respawnAt || state.time < fighter.respawnAt) return;
+        const spawn = index === 0 ? { x: 420, y: 420 } : { x: 2320, y: 1340 };
+        fighter.x = spawn.x;
+        fighter.y = spawn.y;
+        fighter.hp = fighter.maxHp;
+        fighter.superCharge = 0;
+        fighter.damageBoost = Math.max(0, fighter.damageBoost - 1);
+        fighter.respawnAt = null;
+      });
+      if (state.pickups.every((pickup) => pickup.taken)) state.pickups = createPickups();
+    }
+
+    function updateCamera(delta) {
+      const targetX = clamp(state.player.x - canvas.width / 2, 0, WORLD.width - canvas.width);
+      const targetY = clamp(state.player.y - canvas.height / 2, 0, WORLD.height - canvas.height);
+      state.camera.x += (targetX - state.camera.x) * Math.min(1, delta * 4.8);
+      state.camera.y += (targetY - state.camera.y) * Math.min(1, delta * 4.8);
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawWorld();
+      drawPickups();
+      drawObstacles();
+      drawProjectiles();
+      drawEffects();
+      drawFighter(state.player, true);
+      drawFighter(state.enemy, false);
+      drawDrones();
+      drawAimLine();
+      drawMinimap();
+    }
+
+    function drawWorld() {
+      const cam = state.camera;
+      ctx.save();
+      ctx.translate(-cam.x, -cam.y);
+      const gradient = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+      gradient.addColorStop(0, "#143467");
+      gradient.addColorStop(0.54, "#0d1e3d");
+      gradient.addColorStop(1, "#09111f");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+      ctx.globalAlpha = 0.08;
+      for (let y = 0; y <= WORLD.height; y += 80) ctx.fillRect(0, y, WORLD.width, 1);
+      for (let x = 0; x <= WORLD.width; x += 80) ctx.fillRect(x, 0, 1, WORLD.height);
+      ctx.globalAlpha = 1;
+
+      for (let star = 0; star < 90; star += 1) {
+        const sx = (star * 197) % WORLD.width;
+        const sy = (star * 139) % WORLD.height;
+        ctx.fillStyle = star % 3 === 0 ? "rgba(255,255,255,0.34)" : "rgba(99,220,255,0.26)";
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+      ctx.restore();
+    }
+
+    function drawObstacles() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      for (const obstacle of obstacles) {
+        if (obstacle.type === "wall") {
+          const grad = ctx.createLinearGradient(obstacle.x, obstacle.y, obstacle.x, obstacle.y + obstacle.h);
+          grad.addColorStop(0, "#526b9f");
+          grad.addColorStop(1, "#1a2742");
+          ctx.fillStyle = grad;
+          roundRect(ctx, obstacle.x, obstacle.y, obstacle.w, obstacle.h, 24);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(180, 228, 255, 0.16)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "rgba(77, 186, 122, 0.34)";
+          roundRect(ctx, obstacle.x, obstacle.y, obstacle.w, obstacle.h, 26);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(140, 255, 192, 0.22)";
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawPickups() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.pickups.forEach((pickup) => {
+        if (pickup.taken) return;
+        const pulse = 1 + Math.sin(state.time * 4 + pickup.x * 0.01) * 0.08;
+        ctx.beginPath();
+        ctx.arc(pickup.x, pickup.y, pickup.radius * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 202, 89, 0.18)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(pickup.x, pickup.y, pickup.radius - 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffca59";
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawProjectiles() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.projectiles.forEach((projectile) => {
+        ctx.beginPath();
+        ctx.arc(projectile.x, projectile.y, projectile.size, 0, Math.PI * 2);
+        ctx.fillStyle = projectile.color;
+        ctx.shadowColor = projectile.color;
+        ctx.shadowBlur = 18;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawEffects() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.effects.forEach((effect) => {
+        if (effect.delay > 0) return;
+        ctx.shadowBlur = 0;
+        if (effect.type === "arc") {
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 12;
+          ctx.globalAlpha = effect.timer / 0.18;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+          ctx.stroke();
+        } else if (effect.type === "slam" || effect.type === "pulse" || effect.type === "ping") {
+          ctx.globalAlpha = effect.timer / (effect.type === "slam" ? 0.5 : 0.3);
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.fillStyle = effect.color + "33";
+          ctx.fill();
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 6;
+          ctx.stroke();
+        } else if (effect.type === "rain") {
+          ctx.globalAlpha = effect.timer / 1.05;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 120, 188, 0.22)";
+          ctx.fill();
+          ctx.strokeStyle = "#ff78bc";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else if (effect.type === "beam") {
+          ctx.globalAlpha = effect.timer / 0.35;
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = effect.width;
+          ctx.shadowColor = effect.color;
+          ctx.shadowBlur = 30;
+          ctx.beginPath();
+          ctx.moveTo(effect.x, effect.y);
+          ctx.lineTo(effect.x + Math.cos(effect.angle) * effect.range, effect.y + Math.sin(effect.angle) * effect.range);
+          ctx.stroke();
+        } else if (effect.type === "hit" || effect.type === "dash") {
+          ctx.globalAlpha = effect.timer / 0.22;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, 34, 0, Math.PI * 2);
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 5;
+          ctx.stroke();
+        } else if (effect.type === "damage") {
+          ctx.globalAlpha = effect.timer / 0.55;
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 20px Trebuchet MS";
+          ctx.fillText(effect.text, effect.x, effect.y - (1 - effect.timer / 0.55) * 24);
+        }
+        ctx.globalAlpha = 1;
+      });
+      ctx.restore();
+    }
+
+    function drawFighter(fighter, isPlayer) {
+      ctx.save();
+      ctx.translate(fighter.x - state.camera.x, fighter.y - state.camera.y);
+      ctx.rotate(fighter.angle);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+      ctx.beginPath();
+      ctx.ellipse(0, fighter.radius + 12, fighter.radius + 10, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowColor = fighter.template.color;
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = fighter.template.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, fighter.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#0d1730";
+      ctx.beginPath();
+      ctx.arc(0, 0, fighter.radius - 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#eff5ff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.lineTo(fighter.radius + 14, 0);
+      ctx.stroke();
+
+      if (fighter.shieldTimer > 0) {
+        ctx.strokeStyle = "rgba(119,255,178,0.75)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(0, 0, fighter.radius + 8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const screenX = fighter.x - state.camera.x;
+      const screenY = fighter.y - state.camera.y - fighter.radius - 24;
+      ctx.fillStyle = "#09111f";
+      roundRect(ctx, screenX - 42, screenY, 84, 10, 999);
+      ctx.fill();
+      ctx.fillStyle = isPlayer ? "#63dcff" : "#ff6d63";
+      roundRect(ctx, screenX - 42, screenY, 84 * (fighter.hp / fighter.maxHp), 10, 999);
+      ctx.fill();
+      ctx.fillStyle = "#eef4ff";
+      ctx.font = "bold 12px Trebuchet MS";
+      ctx.fillText(fighter.name, screenX - 26, screenY - 6);
+    }
+
+    function drawDrones() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.drones.forEach((drone) => {
+        ctx.fillStyle = "#dffcff";
+        ctx.shadowColor = "#dffcff";
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.arc(drone.x, drone.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawAimLine() {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(state.player.x - state.camera.x, state.player.y - state.camera.y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function drawMinimap() {
+      miniCtx.clearRect(0, 0, minimap.width, minimap.height);
+      miniCtx.fillStyle = "#08101f";
+      miniCtx.fillRect(0, 0, minimap.width, minimap.height);
+      obstacles.forEach((obstacle) => {
+        miniCtx.fillStyle = obstacle.type === "wall" ? "#516a9a" : "#3e8e63";
+        miniCtx.fillRect(scaleMiniX(obstacle.x), scaleMiniY(obstacle.y), obstacle.w * minimap.width / WORLD.width, obstacle.h * minimap.height / WORLD.height);
+      });
+      state.pickups.forEach((pickup) => {
+        if (pickup.taken) return;
+        miniCtx.fillStyle = "#ffca59";
+        miniCtx.beginPath();
+        miniCtx.arc(scaleMiniX(pickup.x), scaleMiniY(pickup.y), 4, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+      miniCtx.fillStyle = "#63dcff";
+      miniCtx.beginPath();
+      miniCtx.arc(scaleMiniX(state.player.x), scaleMiniY(state.player.y), 5, 0, Math.PI * 2);
+      miniCtx.fill();
+      miniCtx.fillStyle = "#ff6d63";
+      miniCtx.beginPath();
+      miniCtx.arc(scaleMiniX(state.enemy.x), scaleMiniY(state.enemy.y), 5, 0, Math.PI * 2);
+      miniCtx.fill();
+      miniCtx.strokeStyle = "rgba(255,255,255,0.3)";
+      miniCtx.strokeRect(scaleMiniX(state.camera.x), scaleMiniY(state.camera.y), canvas.width * minimap.width / WORLD.width, canvas.height * minimap.height / WORLD.height);
+    }
+
+    function updateHud() {
+      const { player, enemy } = state;
+      ui.playerHudName.textContent = `${player.name} +${player.damageBoost}`;
+      ui.enemyHudName.textContent = `${enemy.name} +${enemy.damageBoost}`;
+      ui.playerHealthBar.style.width = `${(player.hp / player.maxHp) * 100}%`;
+      ui.enemyHealthBar.style.width = `${(enemy.hp / enemy.maxHp) * 100}%`;
+      ui.playerHealthText.textContent = `${Math.round(player.hp)} / ${player.maxHp}`;
+      ui.enemyHealthText.textContent = `${Math.round(enemy.hp)} / ${enemy.maxHp}`;
+      ui.attackStatus.textContent = player.attackCooldown <= 0 ? "Listo" : `${player.attackCooldown.toFixed(1)}s`;
+      ui.dashStatus.textContent = player.dashCooldown <= 0 ? "Listo" : `${player.dashCooldown.toFixed(1)}s`;
+      ui.superStatus.textContent = `${Math.round(player.superCharge)}%`;
+      ui.attackBar.style.width = `${Math.max(0, 1 - player.attackCooldown / player.template.attackCooldown) * 100}%`;
+      ui.dashBar.style.width = `${Math.max(0, 1 - player.dashCooldown / player.template.dash.cooldown) * 100}%`;
+      ui.superBar.style.width = `${player.superCharge}%`;
+      ui.logTitle.textContent = state.log.title;
+      ui.logText.textContent = state.log.text;
+    }
+
+    function lineOfSight(x1, y1, x2, y2) {
+      return !obstacles.some((obstacle) => obstacle.type === "wall" && segmentRectIntersection(x1, y1, x2, y2, obstacle));
+    }
+
+    function keepInsideWorld(fighter) {
+      fighter.x = clamp(fighter.x, fighter.radius, WORLD.width - fighter.radius);
+      fighter.y = clamp(fighter.y, fighter.radius, WORLD.height - fighter.radius);
+    }
+
+    function collideWithObstacles(fighter) {
+      for (const obstacle of obstacles) {
+        if (!circleRect(fighter.x, fighter.y, fighter.radius, obstacle)) continue;
+        const nearestX = clamp(fighter.x, obstacle.x, obstacle.x + obstacle.w);
+        const nearestY = clamp(fighter.y, obstacle.y, obstacle.y + obstacle.h);
+        const dx = fighter.x - nearestX;
+        const dy = fighter.y - nearestY;
+        const distance = Math.hypot(dx, dy) || 1;
+        const overlap = fighter.radius - distance;
+        fighter.x += (dx / distance) * overlap;
+        fighter.y += (dy / distance) * overlap;
+      }
+    }
+
+    function reflectProjectile(projectile, obstacle) {
+      const left = Math.abs(projectile.x - obstacle.x);
+      const right = Math.abs(projectile.x - (obstacle.x + obstacle.w));
+      const top = Math.abs(projectile.y - obstacle.y);
+      const bottom = Math.abs(projectile.y - (obstacle.y + obstacle.h));
+      const min = Math.min(left, right, top, bottom);
+      return min === left || min === right ? Math.PI - projectile.angle : -projectile.angle;
+    }
+
+    function circleRect(cx, cy, radius, rect) {
+      const nearestX = clamp(cx, rect.x, rect.x + rect.w);
+      const nearestY = clamp(cy, rect.y, rect.y + rect.h);
+      const dx = cx - nearestX;
+      const dy = cy - nearestY;
+      return dx * dx + dy * dy <= radius * radius;
+    }
+
+    function roundRect(context, x, y, width, height, radius) {
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.lineTo(x + width - radius, y);
+      context.quadraticCurveTo(x + width, y, x + width, y + radius);
+      context.lineTo(x + width, y + height - radius);
+      context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      context.lineTo(x + radius, y + height);
+      context.quadraticCurveTo(x, y + height, x, y + height - radius);
+      context.lineTo(x, y + radius);
+      context.quadraticCurveTo(x, y, x + radius, y);
+      context.closePath();
+    }
+
+    function segmentRectIntersection(x1, y1, x2, y2, rect) {
+      return lineIntersects(x1, y1, x2, y2, rect.x, rect.y, rect.x + rect.w, rect.y) ||
+        lineIntersects(x1, y1, x2, y2, rect.x + rect.w, rect.y, rect.x + rect.w, rect.y + rect.h) ||
+        lineIntersects(x1, y1, x2, y2, rect.x, rect.y + rect.h, rect.x + rect.w, rect.y + rect.h) ||
+        lineIntersects(x1, y1, x2, y2, rect.x, rect.y, rect.x, rect.y + rect.h);
+    }
+
+    function lineIntersects(x1, y1, x2, y2, x3, y3, x4, y4) {
+      const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      if (den === 0) return false;
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+      const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / den;
+      return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+    }
+
+    function distanceToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lengthSquared = dx * dx + dy * dy;
+      if (!lengthSquared) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lengthSquared;
+      t = clamp(t, 0, 1);
+      const projX = x1 + t * dx;
+      const projY = y1 + t * dy;
+      return Math.hypot(px - projX, py - projY);
+    }
+
+    function normalize(x, y) {
+      const length = Math.hypot(x, y);
+      return length ? { x: x / length, y: y / length } : { x: 0, y: 0 };
+    }
+
+    function angleDiff(a, b) {
+      return Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function randomRange(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function scaleMiniX(x) {
+      return x * minimap.width / WORLD.width;
+    }
+
+    function scaleMiniY(y) {
+      return y * minimap.height / WORLD.height;
+    }
+
+    window.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      if (["w", "a", "s", "d", "q", " "].includes(key) || event.key === "Shift") event.preventDefault();
+      keys.add(key === "shift" ? "shift" : key);
+    });
+
+    window.addEventListener("keyup", (event) => {
+      const key = event.key.toLowerCase();
+      keys.delete(key === "shift" ? "shift" : key);
+    });
+
+    canvas.addEventListener("mousemove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = (event.clientX - rect.left) * (canvas.width / rect.width);
+      mouse.y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    });
+
+    canvas.addEventListener("mousedown", () => {
+      mouse.down = true;
+    });
+
+    window.addEventListener("mouseup", () => {
+      mouse.down = false;
+    });
+
+    buildHeroList();
+    resetGame("Jack");
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

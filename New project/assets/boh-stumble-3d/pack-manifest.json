@@ -1,0 +1,56 @@
+{
+    "pack":  "Battle of Heroes Stumble 3D Pack",
+    "style":  "party-runner-chibi",
+    "orientation":  "+Y up, +Z forward",
+    "characters":  [
+                       {
+                           "title":  "Asalto de choque",
+                           "bin":  "jack_stumble_3d.bin",
+                           "id":  "Jack",
+                           "gltf":  "jack_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Cazadora de plasma",
+                           "bin":  "sarah_stumble_3d.bin",
+                           "id":  "Sarah",
+                           "gltf":  "sarah_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Ingeniera tactica",
+                           "bin":  "lily_stumble_3d.bin",
+                           "id":  "Lily",
+                           "gltf":  "lily_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Droide de asalto",
+                           "bin":  "red_stumble_3d.bin",
+                           "id":  "R.E.D",
+                           "gltf":  "red_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Ninja de doble filo",
+                           "bin":  "faitan_stumble_3d.bin",
+                           "id":  "Faitan",
+                           "gltf":  "faitan_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Droide de practica",
+                           "bin":  "grey_stumble_3d.bin",
+                           "id":  "G.R.E.Y",
+                           "gltf":  "grey_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Droide malvado",
+                           "bin":  "black_stumble_3d.bin",
+                           "id":  "B.L.A.C.K",
+                           "gltf":  "black_stumble_3d.gltf"
+                       },
+                       {
+                           "title":  "Miniboss de asedio",
+                           "bin":  "dark_stumble_3d.bin",
+                           "id":  "D.A.R.K",
+                           "gltf":  "dark_stumble_3d.gltf"
+                       }
+                   ],
+    "format":  "glTF 2.0"
+}

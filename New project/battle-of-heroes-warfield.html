@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle of Heroes 3D | Warfield Prototype</title>
+  <style>
+    :root {
+      --bg-0: #08101a;
+      --bg-1: #10243f;
+      --panel: rgba(9, 16, 28, 0.82);
+      --line: rgba(166, 224, 255, 0.16);
+      --text: #eef5ff;
+      --muted: #9caed5;
+      --gold: #ffca57;
+      --cyan: #67e0ff;
+      --red: #ff7464;
+      --green: #74ffb3;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.44);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(103, 224, 255, 0.14), transparent 26%),
+        radial-gradient(circle at top right, rgba(255, 202, 87, 0.08), transparent 22%),
+        linear-gradient(180deg, #04070d, var(--bg-0) 26%, var(--bg-1) 100%);
+      overflow: hidden;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 16px;
+      width: min(1680px, calc(100vw - 24px));
+      margin: 12px auto;
+      height: calc(100vh - 24px);
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 18%),
+        var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .label {
+      margin: 0 0 6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+
+    .muted {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-lockup {
+      display: grid;
+      gap: 8px;
+    }
+
+    .hero-lockup strong {
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .ability-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ability {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ability strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ability p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .battle {
+      position: relative;
+      padding: 12px;
+    }
+
+    .hud-top {
+      position: absolute;
+      inset: 18px 18px auto 18px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-chip,
+    .hud-bottom > section {
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(5, 11, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      box-shadow: 0 0 18px rgba(103, 224, 255, 0.3);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #18355b, #122440 38%, #0e1a2c 100%);
+      cursor: crosshair;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 220px 1fr 250px;
+      gap: 12px;
+      align-items: end;
+      pointer-events: none;
+    }
+
+    .mini canvas {
+      height: auto;
+      border-radius: 12px;
+      background: rgba(10, 18, 34, 0.95);
+      cursor: default;
+    }
+
+    .tiny {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-rows,
+    .power-rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .power-rows strong {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .result {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: none;
+      place-items: center;
+      background: rgba(4, 8, 16, 0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    .result.is-visible {
+      display: grid;
+    }
+
+    .result-card {
+      width: min(460px, calc(100% - 32px));
+      padding: 28px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(8, 14, 24, 0.92);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .result-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1220px) {
+      .shell {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .battle {
+        height: min(80vh, 920px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      body { overflow: auto; }
+      .shell {
+        width: min(100vw - 12px, 100%);
+        margin: 6px auto;
+      }
+      .hud-top,
+      .hud-bottom {
+        grid-template-columns: 1fr;
+        position: static;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <aside class="panel sidebar">
+      <section>
+        <p class="label">Proyecto secreto</p>
+        <h1>Battle of Heroes<br>Warfield</h1>
+        <p class="muted">Ahora si: campo abierto, varios rivales al mismo tiempo, avanzar por el terreno y pelear con un poder normal y uno definitivo.</p>
+      </section>
+
+      <section class="card">
+        <p class="label">Heroe cargado</p>
+        <div class="hero-lockup">
+          <strong id="hero-loaded-name">Jack</strong>
+          <p class="muted">En esta pantalla no se elige heroe. Luego lo recibiremos desde "Chocolate icecream" y aqui solo se probara el campo de batalla.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="label">Heroe actual</p>
+        <h2 id="hero-name">Jack</h2>
+        <p class="muted" id="hero-summary">Guerrero de choque para dominar peleas de frente.</p>
+        <div class="ability-grid" id="hero-abilities"></div>
+      </section>
+
+      <section class="card">
+        <p class="label">Controles</p>
+        <p class="muted">`WASD` mover, mouse apuntar, click izquierdo poder normal, `Espacio` para usar la definitiva cuando la barra este al 100%, `Shift` correr, `R` reiniciar.</p>
+      </section>
+
+      <section class="card">
+        <p class="label">Modo</p>
+        <p class="muted">Queda en pie el ultimo. Los bots tambien luchan entre si para que se sienta mas battle royale.</p>
+      </section>
+    </aside>
+
+    <section class="panel battle">
+      <div class="hud-top">
+        <div class="hud-chip">
+          <p class="label">Jugador</p>
+          <strong id="player-name">Jack</strong>
+          <div class="bar"><span id="player-health-bar" style="width: 100%"></span></div>
+          <p class="tiny" id="player-health-text">4200 / 4200</p>
+        </div>
+        <div class="hud-chip">
+          <p class="label">Partida</p>
+          <strong id="survivor-count">9 supervivientes</strong>
+          <p class="tiny" id="kill-count">0 eliminaciones</p>
+        </div>
+        <div class="hud-chip">
+          <p class="label">Definitivo</p>
+          <strong id="ultimate-label">0%</strong>
+          <div class="bar"><span id="ultimate-bar" style="width: 0%"></span></div>
+          <p class="tiny">Llena la barra peleando y recogiendo energia. Se activa con `Espacio` al llegar a 100%.</p>
+        </div>
+      </div>
+
+      <canvas id="game" width="1360" height="820"></canvas>
+
+      <div class="hud-bottom">
+        <section class="mini">
+          <p class="label">Mini mapa</p>
+          <canvas id="minimap" width="180" height="120"></canvas>
+        </section>
+
+        <section>
+          <p class="label">Combate</p>
+          <strong id="log-title">Despliegue inicial</strong>
+          <p class="tiny" id="log-text">Aterriza, rodea coberturas, recoge energia y elimina a los demas.</p>
+        </section>
+
+        <section>
+          <p class="label">Poderes</p>
+          <div class="power-rows">
+            <div>
+              <strong><span>Normal</span><span id="normal-status">Listo</span></strong>
+              <div class="bar"><span id="normal-bar" style="width: 100%"></span></div>
+            </div>
+            <div>
+              <strong><span>Definitivo</span><span id="ult-status">0%</span></strong>
+              <div class="bar"><span id="ult-bar-bottom" style="width: 0%"></span></div>
+            </div>
+          </div>
+          <p class="tiny">Usa la definitiva con `Espacio` cuando la barra se llene por completo.</p>
+        </section>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-card">
+          <p class="label">Resultado</p>
+          <h2 id="result-title">Victoria</h2>
+          <p id="result-text">Has dominado el campo de guerra.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const minimap = document.getElementById("minimap");
+    const miniCtx = minimap.getContext("2d");
+    const ui = {
+      heroLoadedName: document.getElementById("hero-loaded-name"),
+      heroName: document.getElementById("hero-name"),
+      heroSummary: document.getElementById("hero-summary"),
+      heroAbilities: document.getElementById("hero-abilities"),
+      playerName: document.getElementById("player-name"),
+      playerHealthBar: document.getElementById("player-health-bar"),
+      playerHealthText: document.getElementById("player-health-text"),
+      survivorCount: document.getElementById("survivor-count"),
+      killCount: document.getElementById("kill-count"),
+      ultimateLabel: document.getElementById("ultimate-label"),
+      ultimateBar: document.getElementById("ultimate-bar"),
+      logTitle: document.getElementById("log-title"),
+      logText: document.getElementById("log-text"),
+      normalStatus: document.getElementById("normal-status"),
+      normalBar: document.getElementById("normal-bar"),
+      ultStatus: document.getElementById("ult-status"),
+      ultBarBottom: document.getElementById("ult-bar-bottom"),
+      result: document.getElementById("result"),
+      resultTitle: document.getElementById("result-title"),
+      resultText: document.getElementById("result-text")
+    };
+
+    const keys = new Set();
+    const mouse = { x: canvas.width / 2, y: canvas.height / 2, down: false };
+    const WORLD = { width: 4200, height: 2800 };
+    const BOT_COUNT = 8;
+    const DEFAULT_LOADED_HERO = "Jack";
+    const spawnPoints = [
+      { x: 460, y: 440 },
+      { x: 1040, y: 380 },
+      { x: 1760, y: 520 },
+      { x: 2510, y: 420 },
+      { x: 3340, y: 620 },
+      { x: 820, y: 1940 },
+      { x: 1680, y: 2240 },
+      { x: 2740, y: 2100 },
+      { x: 3620, y: 1940 }
+    ];
+
+    const HEROES = {
+      Jack: {
+        name: "Jack",
+        title: "Vanguardia de choque",
+        summary: "Golpea fuerte de cerca y su definitivo cae como martillo orbital.",
+        color: "#67e0ff",
+        palette: {
+          skin: "#f2c39d",
+          armor: "#dfeeff",
+          secondary: "#2a66c5",
+          accent: "#67e0ff",
+          hair: "#173d7d",
+          weapon: "#f7fbff",
+          weaponGlow: "#7ce8ff"
+        },
+        speed: 260,
+        radius: 23,
+        maxHp: 4300,
+        normal: { kind: "slash", cooldown: 0.48, range: 138, arc: 1.42, damage: 780 },
+        ultimate: { kind: "slam", need: 100, radius: 170, damage: 1560 }
+      },
+      Sarah: {
+        name: "Sarah",
+        title: "Cazadora de plasma",
+        summary: "Rafagas veloces y un definitivo que castiga una zona entera.",
+        color: "#ff7ebf",
+        palette: {
+          skin: "#f3c7aa",
+          armor: "#fff1fb",
+          secondary: "#b3418e",
+          accent: "#ff7ebf",
+          hair: "#ff57b1",
+          weapon: "#fff8d8",
+          weaponGlow: "#ffaad5"
+        },
+        speed: 290,
+        radius: 21,
+        maxHp: 3600,
+        normal: { kind: "burst", cooldown: 0.58, shots: 3, spread: 0.16, speed: 700, range: 650, damage: 330, size: 7 },
+        ultimate: { kind: "rain", need: 100, radius: 220, strikes: 8, damage: 250 }
+      },
+      "R.E.D": {
+        name: "R.E.D",
+        title: "Droide de asalto",
+        summary: "Dispara pesado y su definitivo abre un rayo de guerra.",
+        color: "#ff7464",
+        palette: {
+          skin: "#edf3ff",
+          armor: "#fdfeff",
+          secondary: "#b32629",
+          accent: "#ff7464",
+          hair: "#6de6ff",
+          weapon: "#e8f5ff",
+          weaponGlow: "#ff9a90"
+        },
+        speed: 248,
+        radius: 25,
+        maxHp: 4700,
+        normal: { kind: "cannon", cooldown: 0.74, shots: 1, spread: 0, speed: 760, range: 780, damage: 660, size: 11 },
+        ultimate: { kind: "beam", need: 100, range: 960, width: 60, damage: 1700 }
+      },
+      Lucas: {
+        name: "Lucas",
+        title: "Piloto inseparable",
+        summary: "Movil, incomodo y con disparos que rebotan por cobertura.",
+        color: "#74ffb3",
+        palette: {
+          skin: "#efc39a",
+          armor: "#f5fff9",
+          secondary: "#20895d",
+          accent: "#74ffb3",
+          hair: "#46d88d",
+          weapon: "#e7fffb",
+          weaponGlow: "#9bffe0"
+        },
+        speed: 305,
+        radius: 20,
+        maxHp: 3500,
+        normal: { kind: "ricochet", cooldown: 0.52, shots: 2, spread: 0.12, speed: 650, range: 590, damage: 290, size: 8, bounces: 2 },
+        ultimate: { kind: "drone", need: 100, duration: 10, damage: 220, interval: 0.72 }
+      }
+    };
+
+    const obstacles = [
+      { x: 540, y: 620, w: 340, h: 130, type: "rock" },
+      { x: 1180, y: 760, w: 220, h: 240, type: "crate" },
+      { x: 1680, y: 520, w: 420, h: 150, type: "rock" },
+      { x: 2360, y: 780, w: 260, h: 260, type: "crate" },
+      { x: 2920, y: 560, w: 360, h: 130, type: "rock" },
+      { x: 780, y: 1380, w: 300, h: 120, type: "rock" },
+      { x: 1440, y: 1280, w: 210, h: 280, type: "crate" },
+      { x: 2060, y: 1500, w: 440, h: 120, type: "rock" },
+      { x: 2860, y: 1320, w: 320, h: 240, type: "crate" },
+      { x: 3400, y: 1450, w: 260, h: 140, type: "rock" },
+      { x: 420, y: 2120, w: 360, h: 160, type: "rock" },
+      { x: 1120, y: 2280, w: 240, h: 260, type: "crate" },
+      { x: 1850, y: 2140, w: 380, h: 150, type: "rock" },
+      { x: 2600, y: 2260, w: 220, h: 250, type: "crate" },
+      { x: 3220, y: 2140, w: 360, h: 180, type: "rock" }
+    ];
+
+    const terrainPatches = Array.from({ length: 28 }, (_, index) => ({
+      x: 140 + (index * 283) % (WORLD.width - 280),
+      y: 100 + (index * 197) % (WORLD.height - 200),
+      radius: 80 + (index * 19) % 90,
+      color: index % 2 === 0 ? "rgba(88, 162, 87, 0.18)" : "rgba(129, 194, 108, 0.12)"
+    }));
+
+    let state = {};
+    let lastTime = 0;
+
+    function describeNormal(hero) {
+      if (hero.normal.kind === "slash") return "Ataque frontal corto y duro para romper peleas cerca.";
+      if (hero.normal.kind === "burst") return "Rafaga precisa de tres disparos para media distancia.";
+      if (hero.normal.kind === "cannon") return "Disparo pesado, largo alcance y mucho impacto.";
+      return "Doble disparo con rebote para castigar esquinas y coberturas.";
+    }
+
+    function describeUltimate(hero) {
+      if (hero.ultimate.kind === "slam") return "Cae con impacto en area delante del heroe.";
+      if (hero.ultimate.kind === "rain") return "Bombardeo de plasma sobre una zona del campo.";
+      if (hero.ultimate.kind === "beam") return "Rayo lineal de guerra que atraviesa la ruta.";
+      return "Despliega un dron aliado que persigue enemigos.";
+    }
+
+    function updateSidebar(heroName) {
+      const hero = HEROES[heroName];
+      ui.heroLoadedName.textContent = hero.name;
+      ui.heroName.textContent = hero.name;
+      ui.heroSummary.textContent = hero.summary;
+      ui.heroAbilities.innerHTML = `
+        <article class="ability">
+          <strong>Poder normal</strong>
+          <p>${describeNormal(hero)}</p>
+        </article>
+        <article class="ability">
+          <strong>Definitivo</strong>
+          <p>${describeUltimate(hero)}</p>
+        </article>
+        <article class="ability">
+          <strong>Uso de definitiva</strong>
+          <p>Cuando la barra llegue a 100%, pulsa Espacio para lanzarla.</p>
+        </article>
+      `;
+    }
+
+    function getLoadedHeroName() {
+      const externalHero = window.CHOCOLATE_SELECTED_HERO;
+      return HEROES[externalHero] ? externalHero : DEFAULT_LOADED_HERO;
+    }
+
+    function startMatch(heroName = getLoadedHeroName()) {
+      const player = createFighter(HEROES[heroName], spawnPoints[0].x, spawnPoints[0].y, true, heroName);
+      const bots = [];
+      const heroPool = Object.values(HEROES);
+      for (let index = 0; index < BOT_COUNT; index += 1) {
+        const spawn = spawnPoints[index + 1];
+        const template = heroPool[Math.floor(Math.random() * heroPool.length)];
+        bots.push(createFighter(template, spawn.x, spawn.y, false, `${template.name} Bot ${index + 1}`));
+      }
+
+      state = {
+        player,
+        fighters: [player, ...bots],
+        projectiles: [],
+        effects: [],
+        drones: [],
+        pickups: createPickups(),
+        camera: { x: 0, y: 0 },
+        time: 0,
+        ended: false,
+        winner: null,
+        log: {
+          title: "Despliegue inicial",
+          text: `${player.name} aterriza en el campo de guerra. Quedan ${BOT_COUNT + 1} combatientes.`
+        }
+      };
+
+      keys.clear();
+      mouse.down = false;
+      ui.result.classList.remove("is-visible");
+      updateSidebar(heroName);
+      updateHud();
+    }
+
+    function createFighter(template, x, y, isPlayer, label) {
+      return {
+        id: `${label}-${Math.random().toString(36).slice(2, 7)}`,
+        label,
+        hero: template,
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        radius: template.radius,
+        hp: template.maxHp,
+        maxHp: template.maxHp,
+        speed: template.speed,
+        normalCooldown: 0,
+        ultimateCharge: 0,
+        combatTimer: 0,
+        kills: 0,
+        alive: true,
+        isPlayer,
+        wanderTimer: 0,
+        wanderAngle: Math.random() * Math.PI * 2
+      };
+    }
+
+    function createPickups() {
+      const pickups = [];
+      for (let index = 0; index < 10; index += 1) {
+        pickups.push({
+          kind: "energy",
+          x: 220 + (index * 373) % (WORLD.width - 440),
+          y: 180 + (index * 281) % (WORLD.height - 360),
+          radius: 16,
+          taken: false
+        });
+      }
+      for (let index = 0; index < 5; index += 1) {
+        pickups.push({
+          kind: "medkit",
+          x: 420 + (index * 661) % (WORLD.width - 840),
+          y: 620 + (index * 439) % (WORLD.height - 920),
+          radius: 18,
+          taken: false
+        });
+      }
+      return pickups;
+    }
+
+    function loop(timestamp) {
+      const delta = Math.min((timestamp - lastTime) / 1000 || 0, 0.033);
+      lastTime = timestamp;
+      if (!state.player) {
+        requestAnimationFrame(loop);
+        return;
+      }
+      state.time += delta;
+      update(delta);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    function update(delta) {
+      if (state.ended) return;
+
+      const living = getLivingFighters();
+      living.forEach((fighter) => {
+        const input = fighter.isPlayer ? getPlayerInput() : getAiInput(fighter, delta);
+        updateFighter(fighter, delta, input);
+      });
+
+      updateProjectiles(delta);
+      updateEffects(delta);
+      updateDrones(delta);
+      updatePickups();
+      updateCamera(delta);
+      checkMatchState();
+      updateHud();
+    }
+
+    function getPlayerInput() {
+      const movement = { x: 0, y: 0 };
+      if (keys.has("w")) movement.y -= 1;
+      if (keys.has("s")) movement.y += 1;
+      if (keys.has("a")) movement.x -= 1;
+      if (keys.has("d")) movement.x += 1;
+
+      const worldMouseX = mouse.x + state.camera.x;
+      const worldMouseY = mouse.y + state.camera.y;
+      return {
+        movement,
+        angle: Math.atan2(worldMouseY - state.player.y, worldMouseX - state.player.x),
+        sprint: keys.has("shift"),
+        normal: mouse.down,
+        ultimate: keys.has(" "),
+        targetX: worldMouseX,
+        targetY: worldMouseY
+      };
+    }
+
+    function getAiInput(fighter, delta) {
+      const target = selectTarget(fighter);
+      const movement = { x: 0, y: 0 };
+      let angle = fighter.angle;
+      let normal = false;
+      let ultimate = false;
+      let targetX = fighter.x + Math.cos(fighter.angle) * 100;
+      let targetY = fighter.y + Math.sin(fighter.angle) * 100;
+
+      fighter.wanderTimer -= delta;
+
+      if (target) {
+        const dx = target.x - fighter.x;
+        const dy = target.y - fighter.y;
+        const distance = Math.hypot(dx, dy);
+        const idealRange = fighter.hero.normal.range || 140;
+        const direction = normalize(dx, dy);
+        angle = Math.atan2(dy, dx);
+        targetX = target.x;
+        targetY = target.y;
+
+        if (distance > idealRange * 0.84) {
+          movement.x = direction.x;
+          movement.y = direction.y;
+        } else if (distance < idealRange * 0.48 && fighter.hero.normal.kind !== "slash") {
+          movement.x = -direction.x;
+          movement.y = -direction.y;
+        } else {
+          movement.x = -direction.y * 0.65;
+          movement.y = direction.x * 0.65;
+        }
+
+        normal = distance < idealRange * 1.08 && lineOfSight(fighter.x, fighter.y, target.x, target.y);
+        ultimate = fighter.ultimateCharge >= 100 && (
+          fighter.hero.ultimate.kind === "slam"
+            ? distance < fighter.hero.ultimate.radius + 70
+            : distance < 720
+        );
+      } else {
+        if (fighter.wanderTimer <= 0) {
+          fighter.wanderTimer = randomRange(1.4, 3.4);
+          fighter.wanderAngle = randomRange(0, Math.PI * 2);
+        }
+        movement.x = Math.cos(fighter.wanderAngle);
+        movement.y = Math.sin(fighter.wanderAngle);
+        angle = fighter.wanderAngle;
+      }
+
+      return { movement, angle, sprint: false, normal, ultimate, targetX, targetY };
+    }
+
+    function selectTarget(fighter) {
+      let best = null;
+      let bestDistance = Infinity;
+      state.fighters.forEach((other) => {
+        if (!other.alive || other.id === fighter.id) return;
+        const distance = Math.hypot(other.x - fighter.x, other.y - fighter.y);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = other;
+        }
+      });
+      return best;
+    }
+
+    function updateFighter(fighter, delta, input) {
+      fighter.normalCooldown = Math.max(0, fighter.normalCooldown - delta);
+      fighter.combatTimer = Math.max(0, fighter.combatTimer - delta);
+      if (!fighter.alive) return;
+
+      if (fighter.combatTimer <= 0) {
+        fighter.hp = Math.min(fighter.maxHp, fighter.hp + 90 * delta);
+      }
+
+      fighter.angle = input.angle;
+      const move = normalize(input.movement.x, input.movement.y);
+      const sprintBoost = input.sprint ? 1.22 : 1;
+      fighter.vx = move.x * fighter.speed * sprintBoost;
+      fighter.vy = move.y * fighter.speed * sprintBoost;
+      fighter.x += fighter.vx * delta;
+      fighter.y += fighter.vy * delta;
+      keepInsideWorld(fighter);
+      collideWithObstacles(fighter);
+
+      if (input.normal && fighter.normalCooldown <= 0) {
+        useNormal(fighter);
+      }
+      if (input.ultimate && fighter.ultimateCharge >= 100) {
+        useUltimate(fighter, input.targetX, input.targetY);
+      }
+    }
+
+    function useNormal(fighter) {
+      const ability = fighter.hero.normal;
+      fighter.normalCooldown = ability.cooldown;
+
+      if (ability.kind === "slash") {
+        state.effects.push({
+          type: "arc",
+          x: fighter.x,
+          y: fighter.y,
+          angle: fighter.angle,
+          range: ability.range,
+          arc: ability.arc,
+          color: fighter.hero.color,
+          timer: 0.18
+        });
+
+        state.fighters.forEach((target) => {
+          if (!target.alive || target.id === fighter.id) return;
+          const distance = Math.hypot(target.x - fighter.x, target.y - fighter.y);
+          const angleToTarget = Math.atan2(target.y - fighter.y, target.x - fighter.x);
+          if (distance <= ability.range && Math.abs(angleDiff(fighter.angle, angleToTarget)) <= ability.arc / 2 && lineOfSight(fighter.x, fighter.y, target.x, target.y)) {
+            applyDamage(target, ability.damage, fighter);
+          }
+        });
+        return;
+      }
+
+      const shots = ability.shots || 1;
+      for (let index = 0; index < shots; index += 1) {
+        const spread = shots === 1 ? 0 : (index - (shots - 1) / 2) * ability.spread;
+        state.projectiles.push({
+          ownerId: fighter.id,
+          x: fighter.x + Math.cos(fighter.angle) * (fighter.radius + 12),
+          y: fighter.y + Math.sin(fighter.angle) * (fighter.radius + 12),
+          angle: fighter.angle + spread,
+          speed: ability.speed,
+          range: ability.range,
+          traveled: 0,
+          size: ability.size,
+          damage: ability.damage,
+          color: fighter.hero.color,
+          bounces: ability.bounces || 0
+        });
+      }
+    }
+
+    function useUltimate(fighter, targetX, targetY) {
+      const ability = fighter.hero.ultimate;
+      fighter.ultimateCharge = 0;
+
+      if (ability.kind === "slam") {
+        const angle = Math.atan2(targetY - fighter.y, targetX - fighter.x);
+        const hitX = fighter.x + Math.cos(angle) * 120;
+        const hitY = fighter.y + Math.sin(angle) * 120;
+        state.effects.push({ type: "slam", x: hitX, y: hitY, radius: ability.radius, color: fighter.hero.color, timer: 0.42 });
+        state.fighters.forEach((target) => {
+          if (!target.alive || target.id === fighter.id) return;
+          if (Math.hypot(target.x - hitX, target.y - hitY) <= ability.radius) applyDamage(target, ability.damage, fighter);
+        });
+        setLog("Definitivo: Orbital Crash", `${fighter.label} destroza el suelo con un impacto frontal.`);
+      } else if (ability.kind === "rain") {
+        for (let strike = 0; strike < ability.strikes; strike += 1) {
+          state.effects.push({
+            type: "rain",
+            x: targetX + Math.cos(strike * 0.82) * randomRange(20, ability.radius - 16),
+            y: targetY + Math.sin(strike * 1.14) * randomRange(20, ability.radius - 16),
+            radius: 48,
+            color: fighter.hero.color,
+            sourceId: fighter.id,
+            timer: 0.95,
+            delay: strike * 0.12
+          });
+        }
+        setLog("Definitivo: Plasma Rain", `${fighter.label} bloquea una parte del campo con fuego de plasma.`);
+      } else if (ability.kind === "beam") {
+        const angle = Math.atan2(targetY - fighter.y, targetX - fighter.x);
+        state.effects.push({
+          type: "beam",
+          x: fighter.x,
+          y: fighter.y,
+          angle,
+          range: ability.range,
+          width: ability.width,
+          color: fighter.hero.color,
+          timer: 0.34
+        });
+        state.fighters.forEach((target) => {
+          if (!target.alive || target.id === fighter.id) return;
+          const endX = fighter.x + Math.cos(angle) * ability.range;
+          const endY = fighter.y + Math.sin(angle) * ability.range;
+          if (distanceToSegment(target.x, target.y, fighter.x, fighter.y, endX, endY) <= ability.width / 2 && lineOfSight(fighter.x, fighter.y, target.x, target.y)) {
+            applyDamage(target, ability.damage, fighter);
+          }
+        });
+        setLog("Definitivo: War Beam", `${fighter.label} abre un rayo gigante sobre el campo.`);
+      } else if (ability.kind === "drone") {
+        state.drones.push({
+          ownerId: fighter.id,
+          x: fighter.x,
+          y: fighter.y,
+          timer: ability.duration,
+          fireTimer: 0
+        });
+        setLog("Definitivo: Drone Wing", `${fighter.label} llama apoyo aereo temporal.`);
+      }
+    }
+
+    function updateProjectiles(delta) {
+      state.projectiles = state.projectiles.filter((projectile) => {
+        projectile.x += Math.cos(projectile.angle) * projectile.speed * delta;
+        projectile.y += Math.sin(projectile.angle) * projectile.speed * delta;
+        projectile.traveled += projectile.speed * delta;
+
+        if (projectile.x < 0 || projectile.x > WORLD.width || projectile.y < 0 || projectile.y > WORLD.height) return false;
+
+        for (const obstacle of obstacles) {
+          if (!circleRect(projectile.x, projectile.y, projectile.size, obstacle)) continue;
+          if (projectile.bounces > 0) {
+            projectile.bounces -= 1;
+            projectile.angle = reflectProjectile(projectile, obstacle);
+            return true;
+          }
+          return false;
+        }
+
+        for (const fighter of state.fighters) {
+          if (!fighter.alive || fighter.id === projectile.ownerId) continue;
+          if (Math.hypot(fighter.x - projectile.x, fighter.y - projectile.y) <= fighter.radius + projectile.size) {
+            applyDamage(fighter, projectile.damage, getFighter(projectile.ownerId));
+            state.effects.push({ type: "hit", x: projectile.x, y: projectile.y, color: projectile.color, radius: 24, timer: 0.18 });
+            return false;
+          }
+        }
+
+        return projectile.traveled < projectile.range;
+      });
+    }
+
+    function updateEffects(delta) {
+      state.effects = state.effects.filter((effect) => {
+        if (effect.delay) {
+          effect.delay -= delta;
+          return true;
+        }
+
+        effect.timer -= delta;
+        if (effect.type === "rain" && !effect.applied) {
+          state.fighters.forEach((fighter) => {
+            if (!fighter.alive || fighter.id === effect.sourceId) return;
+            if (Math.hypot(fighter.x - effect.x, fighter.y - effect.y) <= effect.radius) {
+              applyDamage(fighter, HEROES.Sarah.ultimate.damage, getFighter(effect.sourceId));
+            }
+          });
+          effect.applied = true;
+        }
+        return effect.timer > 0;
+      });
+    }
+
+    function updateDrones(delta) {
+      state.drones = state.drones.filter((drone) => {
+        drone.timer -= delta;
+        const owner = getFighter(drone.ownerId);
+        if (!owner || !owner.alive || drone.timer <= 0) return false;
+
+        drone.fireTimer -= delta;
+        const orbit = state.time * 3.1;
+        drone.x = owner.x + Math.cos(orbit) * 56;
+        drone.y = owner.y - 44 + Math.sin(orbit) * 16;
+        const target = selectDroneTarget(owner.id, drone.x, drone.y);
+
+        if (target && drone.fireTimer <= 0 && lineOfSight(drone.x, drone.y, target.x, target.y)) {
+          drone.fireTimer = owner.hero.ultimate.interval;
+          state.projectiles.push({
+            ownerId: owner.id,
+            x: drone.x,
+            y: drone.y,
+            angle: Math.atan2(target.y - drone.y, target.x - drone.x),
+            speed: 720,
+            range: 560,
+            traveled: 0,
+            size: 6,
+            damage: owner.hero.ultimate.damage,
+            color: "#dffcff",
+            bounces: 0
+          });
+        }
+        return true;
+      });
+    }
+
+    function updatePickups() {
+      state.pickups.forEach((pickup) => {
+        if (pickup.taken) return;
+        state.fighters.forEach((fighter) => {
+          if (!fighter.alive || pickup.taken) return;
+          if (Math.hypot(fighter.x - pickup.x, fighter.y - pickup.y) > fighter.radius + pickup.radius) return;
+          pickup.taken = true;
+          if (pickup.kind === "energy") {
+            fighter.ultimateCharge = Math.min(100, fighter.ultimateCharge + 34);
+            setLog("Energia tomada", `${fighter.label} encontro energia para cargar su definitivo.`);
+          } else {
+            fighter.hp = Math.min(fighter.maxHp, fighter.hp + 900);
+            setLog("Curacion encontrada", `${fighter.label} recupera vida con un kit medico.`);
+          }
+        });
+      });
+    }
+
+    function applyDamage(target, amount, source) {
+      if (!target || !target.alive) return;
+      target.hp = Math.max(0, target.hp - amount);
+      target.combatTimer = 4;
+      state.effects.push({ type: "damage", x: target.x, y: target.y - target.radius - 18, text: `-${Math.round(amount)}`, timer: 0.55 });
+
+      const attacker = source && source.alive !== false ? source : null;
+      if (attacker) attacker.ultimateCharge = Math.min(100, attacker.ultimateCharge + 13);
+
+      if (target.hp <= 0) {
+        target.alive = false;
+        if (attacker) attacker.kills += 1;
+        setLog("Eliminacion", `${attacker ? attacker.label : "Un rival"} elimina a ${target.label}.`);
+      }
+    }
+
+    function checkMatchState() {
+      const living = getLivingFighters();
+      if (!state.player.alive) {
+        endMatch(false, `${state.player.label} cayo en combate. Pulsa R para volver a desplegarte.`);
+        return;
+      }
+      if (living.length === 1 && living[0].id === state.player.id) {
+        endMatch(true, `${state.player.label} gana la partida con ${state.player.kills} eliminaciones.`);
+      }
+    }
+
+    function endMatch(victory, text) {
+      if (state.ended) return;
+      state.ended = true;
+      ui.result.classList.add("is-visible");
+      ui.resultTitle.textContent = victory ? "Victoria" : "Derrota";
+      ui.resultText.textContent = text;
+    }
+
+    function updateCamera(delta) {
+      const targetX = clamp(state.player.x - canvas.width / 2, 0, WORLD.width - canvas.width);
+      const targetY = clamp(state.player.y - canvas.height / 2, 0, WORLD.height - canvas.height);
+      state.camera.x += (targetX - state.camera.x) * Math.min(1, delta * 4.6);
+      state.camera.y += (targetY - state.camera.y) * Math.min(1, delta * 4.6);
+    }
+
+    function updateHud() {
+      const player = state.player;
+      ui.playerName.textContent = player.hero.name;
+      ui.playerHealthBar.style.width = `${(player.hp / player.maxHp) * 100}%`;
+      ui.playerHealthText.textContent = `${Math.round(player.hp)} / ${player.maxHp}`;
+      ui.survivorCount.textContent = `${getLivingFighters().length} supervivientes`;
+      ui.killCount.textContent = `${player.kills} eliminaciones`;
+      ui.ultimateLabel.textContent = `${Math.round(player.ultimateCharge)}%`;
+      ui.ultimateBar.style.width = `${player.ultimateCharge}%`;
+      ui.normalStatus.textContent = player.normalCooldown <= 0 ? "Listo" : `${player.normalCooldown.toFixed(1)}s`;
+      ui.normalBar.style.width = `${Math.max(0, 1 - player.normalCooldown / player.hero.normal.cooldown) * 100}%`;
+      ui.ultStatus.textContent = `${Math.round(player.ultimateCharge)}%`;
+      ui.ultBarBottom.style.width = `${player.ultimateCharge}%`;
+      ui.logTitle.textContent = state.log.title;
+      ui.logText.textContent = state.log.text;
+    }
+
+    function setLog(title, text) {
+      state.log.title = title;
+      state.log.text = text;
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawField();
+      drawPickups();
+      drawObstacles();
+      drawProjectiles();
+      drawEffects();
+      drawDrones();
+      state.fighters.forEach((fighter) => drawFighter(fighter));
+      drawCrosshair();
+      drawMinimap();
+    }
+
+    function drawField() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+
+      const ground = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+      ground.addColorStop(0, "#3b6e4c");
+      ground.addColorStop(0.45, "#2f5f42");
+      ground.addColorStop(1, "#274737");
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+      terrainPatches.forEach((patch) => {
+        ctx.beginPath();
+        ctx.arc(patch.x, patch.y, patch.radius, 0, Math.PI * 2);
+        ctx.fillStyle = patch.color;
+        ctx.fill();
+      });
+
+      ctx.globalAlpha = 0.12;
+      ctx.strokeStyle = "#dfe8bf";
+      ctx.lineWidth = 34;
+      ctx.beginPath();
+      ctx.moveTo(220, 680);
+      ctx.bezierCurveTo(860, 520, 1220, 880, 1840, 980);
+      ctx.bezierCurveTo(2400, 1080, 2860, 760, 3940, 940);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(440, 2120);
+      ctx.bezierCurveTo(1280, 1900, 1700, 2380, 2440, 2260);
+      ctx.bezierCurveTo(3020, 2160, 3480, 1980, 3920, 2100);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      for (let index = 0; index < 48; index += 1) {
+        const x = 60 + (index * 181) % (WORLD.width - 120);
+        const y = 40 + (index * 233) % (WORLD.height - 80);
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        ctx.fillRect(x, y, 2, 2);
+      }
+
+      ctx.restore();
+    }
+
+    function drawPickups() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.pickups.forEach((pickup) => {
+        if (pickup.taken) return;
+        const pulse = 1 + Math.sin(state.time * 4 + pickup.x * 0.01) * 0.1;
+        ctx.beginPath();
+        ctx.arc(pickup.x, pickup.y, pickup.radius * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = pickup.kind === "energy" ? "rgba(255, 202, 87, 0.18)" : "rgba(116, 255, 179, 0.18)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(pickup.x, pickup.y, pickup.radius - 5, 0, Math.PI * 2);
+        ctx.fillStyle = pickup.kind === "energy" ? "#ffca57" : "#74ffb3";
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawObstacles() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      obstacles.forEach((obstacle) => {
+        if (obstacle.type === "rock") {
+          const gradient = ctx.createLinearGradient(obstacle.x, obstacle.y, obstacle.x, obstacle.y + obstacle.h);
+          gradient.addColorStop(0, "#7d8c99");
+          gradient.addColorStop(1, "#46515b");
+          ctx.fillStyle = gradient;
+        } else {
+          const gradient = ctx.createLinearGradient(obstacle.x, obstacle.y, obstacle.x, obstacle.y + obstacle.h);
+          gradient.addColorStop(0, "#6b5643");
+          gradient.addColorStop(1, "#423225");
+          ctx.fillStyle = gradient;
+        }
+        roundRect(ctx, obstacle.x, obstacle.y, obstacle.w, obstacle.h, 24);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawProjectiles() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.projectiles.forEach((projectile) => {
+        ctx.beginPath();
+        ctx.arc(projectile.x, projectile.y, projectile.size, 0, Math.PI * 2);
+        ctx.fillStyle = projectile.color;
+        ctx.shadowColor = projectile.color;
+        ctx.shadowBlur = 18;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawEffects() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.effects.forEach((effect) => {
+        if (effect.delay > 0) return;
+        ctx.shadowBlur = 0;
+        if (effect.type === "arc") {
+          ctx.globalAlpha = effect.timer / 0.18;
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.range, effect.angle - effect.arc / 2, effect.angle + effect.arc / 2);
+          ctx.stroke();
+        } else if (effect.type === "slam") {
+          ctx.globalAlpha = effect.timer / 0.42;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `${effect.color}33`;
+          ctx.fill();
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 6;
+          ctx.stroke();
+        } else if (effect.type === "rain") {
+          ctx.globalAlpha = effect.timer / 0.95;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 126, 191, 0.22)";
+          ctx.fill();
+          ctx.strokeStyle = "#ff7ebf";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else if (effect.type === "beam") {
+          ctx.globalAlpha = effect.timer / 0.34;
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = effect.width;
+          ctx.shadowColor = effect.color;
+          ctx.shadowBlur = 34;
+          ctx.beginPath();
+          ctx.moveTo(effect.x, effect.y);
+          ctx.lineTo(effect.x + Math.cos(effect.angle) * effect.range, effect.y + Math.sin(effect.angle) * effect.range);
+          ctx.stroke();
+        } else if (effect.type === "hit") {
+          ctx.globalAlpha = effect.timer / 0.18;
+          ctx.beginPath();
+          ctx.arc(effect.x, effect.y, effect.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = effect.color;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else if (effect.type === "damage") {
+          ctx.globalAlpha = effect.timer / 0.55;
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 20px Trebuchet MS";
+          ctx.fillText(effect.text, effect.x, effect.y - (1 - effect.timer / 0.55) * 24);
+        }
+        ctx.globalAlpha = 1;
+      });
+      ctx.restore();
+    }
+
+    function drawDrones() {
+      ctx.save();
+      ctx.translate(-state.camera.x, -state.camera.y);
+      state.drones.forEach((drone) => {
+        ctx.beginPath();
+        ctx.arc(drone.x, drone.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#dffcff";
+        ctx.shadowColor = "#dffcff";
+        ctx.shadowBlur = 16;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawFighter(fighter) {
+      if (!fighter.alive) return;
+      const x = fighter.x - state.camera.x;
+      const y = fighter.y - state.camera.y;
+      const palette = fighter.hero.palette;
+      const scale = fighter.hero.name === "R.E.D" ? 1.08 : fighter.hero.name === "Lucas" ? 0.94 : 1;
+      const moving = Math.hypot(fighter.vx, fighter.vy) > 12;
+      const stride = moving ? Math.sin(state.time * 12 + fighter.x * 0.01) * 2.4 * scale : 0;
+      const bob = moving ? Math.cos(state.time * 12 + fighter.y * 0.01) * 0.8 * scale : 0;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(fighter.angle);
+      drawCharacterShadow(fighter, scale);
+      drawCharacterBackDetail(fighter, palette, scale, stride, bob);
+      drawCharacterLegs(fighter, palette, scale, stride, bob);
+      drawCharacterTorso(fighter, palette, scale, bob);
+      drawCharacterArms(fighter, palette, scale, stride, bob);
+      drawCharacterHead(fighter, palette, scale, bob);
+      drawCharacterWeapon(fighter, palette, scale, bob);
+      drawCharacterAccent(fighter, palette, scale, bob);
+
+      ctx.restore();
+
+      ctx.fillStyle = "#0a1322";
+      roundRect(ctx, x - 42, y - fighter.radius - 34, 84, 10, 999);
+      ctx.fill();
+      ctx.fillStyle = fighter.isPlayer ? "#67e0ff" : "#ff7464";
+      roundRect(ctx, x - 42, y - fighter.radius - 34, 84 * (fighter.hp / fighter.maxHp), 10, 999);
+      ctx.fill();
+      ctx.fillStyle = "#eef5ff";
+      ctx.font = "bold 12px Trebuchet MS";
+      ctx.fillText(fighter.label, x - 34, y - fighter.radius - 42);
+    }
+
+    function drawCharacterShadow(fighter, scale) {
+      ctx.fillStyle = fighter.isPlayer ? "rgba(103, 224, 255, 0.16)" : "rgba(255, 116, 100, 0.12)";
+      ctx.beginPath();
+      ctx.ellipse(0, 26 * scale, 30 * scale, 13 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
+      ctx.beginPath();
+      ctx.ellipse(0, 28 * scale, 23 * scale, 9 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawCharacterBackDetail(fighter, palette, scale, stride, bob) {
+      ctx.save();
+      if (fighter.hero.name === "Jack") {
+        ctx.fillStyle = palette.secondary;
+        ctx.beginPath();
+        ctx.moveTo(-10 * scale, -8 * scale + bob);
+        ctx.lineTo(10 * scale, -8 * scale + bob);
+        ctx.lineTo(7 * scale, 18 * scale + bob);
+        ctx.lineTo(-7 * scale, 18 * scale + bob);
+        ctx.closePath();
+        ctx.fill();
+      } else if (fighter.hero.name === "Sarah") {
+        ctx.fillStyle = palette.hair;
+        ctx.beginPath();
+        ctx.moveTo(-9 * scale, -27 * scale + bob);
+        ctx.quadraticCurveTo(-18 * scale, -6 * scale, -3 * scale, 12 * scale);
+        ctx.quadraticCurveTo(3 * scale, 7 * scale, 5 * scale, -4 * scale);
+        ctx.quadraticCurveTo(7 * scale, -16 * scale, 2 * scale, -28 * scale);
+        ctx.closePath();
+        ctx.fill();
+      } else if (fighter.hero.name === "R.E.D") {
+        fillRounded(ctx, -17 * scale, -11 * scale + bob, 34 * scale, 24 * scale, 10 * scale, "#121a29");
+        fillRounded(ctx, -13 * scale, 9 * scale + bob, 10 * scale, 12 * scale, 5 * scale, palette.accent);
+        fillRounded(ctx, 3 * scale, 9 * scale + bob, 10 * scale, 12 * scale, 5 * scale, palette.accent);
+      } else if (fighter.hero.name === "Lucas") {
+        fillRounded(ctx, -16 * scale, -7 * scale + bob, 10 * scale, 16 * scale, 5 * scale, palette.secondary);
+        fillRounded(ctx, 6 * scale, -7 * scale + bob, 10 * scale, 16 * scale, 5 * scale, palette.secondary);
+      }
+      ctx.restore();
+    }
+
+    function drawCharacterLegs(fighter, palette, scale, stride, bob) {
+      const legWidth = fighter.hero.name === "R.E.D" ? 10 : 8;
+      const legHeight = fighter.hero.name === "Sarah" ? 18 : 20;
+      fillRounded(ctx, -11 * scale, 5 * scale + bob - stride, legWidth * scale, legHeight * scale, 5 * scale, palette.secondary);
+      fillRounded(ctx, 3 * scale, 5 * scale + bob + stride, legWidth * scale, legHeight * scale, 5 * scale, palette.secondary);
+      fillEllipse(ctx, -7 * scale, 28 * scale + bob - stride, 8 * scale, 4.8 * scale, "#132033");
+      fillEllipse(ctx, 7 * scale, 28 * scale + bob + stride, 8 * scale, 4.8 * scale, "#132033");
+      fillRounded(ctx, -14 * scale, -1 * scale + bob, 28 * scale, 10 * scale, 6 * scale, palette.secondary);
+    }
+
+    function drawCharacterTorso(fighter, palette, scale, bob) {
+      const bodyWidth = fighter.hero.name === "R.E.D" ? 36 : fighter.hero.name === "Sarah" ? 26 : 30;
+      const bodyHeight = fighter.hero.name === "R.E.D" ? 30 : 27;
+      fillRounded(ctx, -(bodyWidth / 2) * scale, -15 * scale + bob, bodyWidth * scale, bodyHeight * scale, 10 * scale, palette.armor);
+      fillRounded(ctx, -(bodyWidth / 2 - 3) * scale, -5 * scale + bob, (bodyWidth - 6) * scale, 9 * scale, 6 * scale, palette.secondary);
+      fillCircle(ctx, -12 * scale, -5 * scale + bob, 6 * scale, palette.armor);
+      fillCircle(ctx, 12 * scale, -5 * scale + bob, 6 * scale, palette.armor);
+      fillRounded(ctx, -9 * scale, -10 * scale + bob, 18 * scale, 10 * scale, 5 * scale, palette.accent);
+    }
+
+    function drawCharacterArms(fighter, palette, scale, stride, bob) {
+      const armColor = fighter.hero.name === "R.E.D" ? palette.armor : palette.skin;
+      fillRounded(ctx, -23 * scale, -7 * scale + bob + stride * 0.4, 9 * scale, 22 * scale, 5 * scale, armColor);
+      fillRounded(ctx, 14 * scale, -10 * scale + bob - stride * 0.4, 9 * scale, 24 * scale, 5 * scale, armColor);
+      fillCircle(ctx, -18 * scale, -5 * scale + bob, 6 * scale, palette.secondary);
+      fillCircle(ctx, 18 * scale, -5 * scale + bob, 6 * scale, palette.secondary);
+    }
+
+    function drawCharacterHead(fighter, palette, scale, bob) {
+      if (fighter.hero.name === "R.E.D") {
+        fillRounded(ctx, -13 * scale, -35 * scale + bob, 26 * scale, 18 * scale, 7 * scale, "#101723");
+        fillRounded(ctx, -9 * scale, -29 * scale + bob, 18 * scale, 6 * scale, 3 * scale, palette.accent);
+        fillRounded(ctx, -5 * scale, -19 * scale + bob, 10 * scale, 4 * scale, 2 * scale, palette.secondary);
+        return;
+      }
+
+      fillEllipse(ctx, 0, -23 * scale + bob, 12 * scale, 13 * scale, palette.skin);
+      if (fighter.hero.name === "Jack") {
+        fillRounded(ctx, -10 * scale, -35 * scale + bob, 20 * scale, 10 * scale, 5 * scale, palette.hair);
+        fillRounded(ctx, -8 * scale, -26 * scale + bob, 16 * scale, 4 * scale, 2 * scale, palette.accent);
+      } else if (fighter.hero.name === "Sarah") {
+        fillEllipse(ctx, 0, -30 * scale + bob, 10 * scale, 7 * scale, palette.hair);
+        fillRounded(ctx, -9 * scale, -24 * scale + bob, 18 * scale, 4 * scale, 2 * scale, palette.accent);
+      } else if (fighter.hero.name === "Lucas") {
+        fillRounded(ctx, -10 * scale, -33 * scale + bob, 20 * scale, 9 * scale, 4 * scale, palette.hair);
+        fillRounded(ctx, -8 * scale, -24 * scale + bob, 16 * scale, 4 * scale, 2 * scale, palette.accent);
+      }
+
+      fillCircle(ctx, -4 * scale, -23 * scale + bob, 1.3 * scale, "#172031");
+      fillCircle(ctx, 4 * scale, -23 * scale + bob, 1.3 * scale, "#172031");
+    }
+
+    function drawCharacterWeapon(fighter, palette, scale, bob) {
+      ctx.save();
+      ctx.shadowColor = palette.weaponGlow;
+      ctx.shadowBlur = 16;
+      if (fighter.hero.name === "Jack") {
+        fillRounded(ctx, 10 * scale, -6 * scale + bob, 22 * scale, 6 * scale, 3 * scale, palette.weapon);
+        ctx.fillStyle = palette.weapon;
+        ctx.beginPath();
+        ctx.moveTo(32 * scale, -6 * scale + bob);
+        ctx.lineTo(42 * scale, -1 * scale + bob);
+        ctx.lineTo(32 * scale, 0 * scale + bob);
+        ctx.closePath();
+        ctx.fill();
+        fillRounded(ctx, 4 * scale, -8 * scale + bob, 10 * scale, 10 * scale, 4 * scale, palette.accent);
+      } else if (fighter.hero.name === "Sarah") {
+        fillRounded(ctx, 10 * scale, -6 * scale + bob, 26 * scale, 8 * scale, 4 * scale, palette.weapon);
+        fillRounded(ctx, 18 * scale, -10 * scale + bob, 9 * scale, 16 * scale, 4 * scale, palette.secondary);
+        fillRounded(ctx, 34 * scale, -4 * scale + bob, 10 * scale, 4 * scale, 2 * scale, palette.accent);
+      } else if (fighter.hero.name === "R.E.D") {
+        fillRounded(ctx, 6 * scale, -9 * scale + bob, 34 * scale, 16 * scale, 6 * scale, palette.weapon);
+        fillRounded(ctx, 22 * scale, -5 * scale + bob, 18 * scale, 8 * scale, 3 * scale, palette.accent);
+        fillRounded(ctx, 0 * scale, -5 * scale + bob, 9 * scale, 9 * scale, 4 * scale, palette.secondary);
+      } else if (fighter.hero.name === "Lucas") {
+        fillRounded(ctx, 10 * scale, -12 * scale + bob, 16 * scale, 5 * scale, 3 * scale, palette.weapon);
+        fillRounded(ctx, 10 * scale, 4 * scale + bob, 16 * scale, 5 * scale, 3 * scale, palette.weapon);
+        fillRounded(ctx, 22 * scale, -14 * scale + bob, 8 * scale, 10 * scale, 3 * scale, palette.accent);
+        fillRounded(ctx, 22 * scale, 2 * scale + bob, 8 * scale, 10 * scale, 3 * scale, palette.accent);
+      }
+      ctx.restore();
+    }
+
+    function drawCharacterAccent(fighter, palette, scale, bob) {
+      ctx.save();
+      ctx.strokeStyle = palette.accent;
+      ctx.lineWidth = 2 * scale;
+      if (fighter.hero.name === "Jack") {
+        ctx.beginPath();
+        ctx.moveTo(-7 * scale, 2 * scale + bob);
+        ctx.lineTo(7 * scale, 2 * scale + bob);
+        ctx.stroke();
+      } else if (fighter.hero.name === "Sarah") {
+        ctx.beginPath();
+        ctx.moveTo(-10 * scale, -2 * scale + bob);
+        ctx.lineTo(10 * scale, -2 * scale + bob);
+        ctx.stroke();
+      } else if (fighter.hero.name === "R.E.D") {
+        ctx.beginPath();
+        ctx.moveTo(-8 * scale, -25 * scale + bob);
+        ctx.lineTo(8 * scale, -25 * scale + bob);
+        ctx.stroke();
+      } else if (fighter.hero.name === "Lucas") {
+        ctx.beginPath();
+        ctx.moveTo(-6 * scale, -4 * scale + bob);
+        ctx.lineTo(6 * scale, -4 * scale + bob);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function fillRounded(context, x, y, width, height, radius, color) {
+      context.fillStyle = color;
+      roundRect(context, x, y, width, height, radius);
+      context.fill();
+    }
+
+    function fillEllipse(context, x, y, rx, ry, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    function fillCircle(context, x, y, radius, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    function drawCrosshair() {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.42)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(mouse.x, mouse.y, 12, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(mouse.x - 18, mouse.y);
+      ctx.lineTo(mouse.x + 18, mouse.y);
+      ctx.moveTo(mouse.x, mouse.y - 18);
+      ctx.lineTo(mouse.x, mouse.y + 18);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMinimap() {
+      miniCtx.clearRect(0, 0, minimap.width, minimap.height);
+      miniCtx.fillStyle = "#183224";
+      miniCtx.fillRect(0, 0, minimap.width, minimap.height);
+      obstacles.forEach((obstacle) => {
+        miniCtx.fillStyle = obstacle.type === "rock" ? "#71808f" : "#6b5643";
+        miniCtx.fillRect(scaleMiniX(obstacle.x), scaleMiniY(obstacle.y), obstacle.w * minimap.width / WORLD.width, obstacle.h * minimap.height / WORLD.height);
+      });
+      state.pickups.forEach((pickup) => {
+        if (pickup.taken) return;
+        miniCtx.fillStyle = pickup.kind === "energy" ? "#ffca57" : "#74ffb3";
+        miniCtx.beginPath();
+        miniCtx.arc(scaleMiniX(pickup.x), scaleMiniY(pickup.y), 3, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+      state.fighters.forEach((fighter) => {
+        if (!fighter.alive) return;
+        miniCtx.fillStyle = fighter.isPlayer ? "#67e0ff" : "#ff7464";
+        miniCtx.beginPath();
+        miniCtx.arc(scaleMiniX(fighter.x), scaleMiniY(fighter.y), fighter.isPlayer ? 4 : 3, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+      miniCtx.strokeStyle = "rgba(255,255,255,0.36)";
+      miniCtx.strokeRect(scaleMiniX(state.camera.x), scaleMiniY(state.camera.y), canvas.width * minimap.width / WORLD.width, canvas.height * minimap.height / WORLD.height);
+    }
+
+    function getLivingFighters() {
+      return state.fighters.filter((fighter) => fighter.alive);
+    }
+
+    function getFighter(id) {
+      return state.fighters.find((fighter) => fighter.id === id);
+    }
+
+    function selectDroneTarget(ownerId, x, y) {
+      let best = null;
+      let bestDistance = Infinity;
+      state.fighters.forEach((fighter) => {
+        if (!fighter.alive || fighter.id === ownerId) return;
+        const distance = Math.hypot(fighter.x - x, fighter.y - y);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = fighter;
+        }
+      });
+      return best;
+    }
+
+    function keepInsideWorld(fighter) {
+      fighter.x = clamp(fighter.x, fighter.radius, WORLD.width - fighter.radius);
+      fighter.y = clamp(fighter.y, fighter.radius, WORLD.height - fighter.radius);
+    }
+
+    function collideWithObstacles(fighter) {
+      obstacles.forEach((obstacle) => {
+        if (!circleRect(fighter.x, fighter.y, fighter.radius, obstacle)) return;
+        const nearestX = clamp(fighter.x, obstacle.x, obstacle.x + obstacle.w);
+        const nearestY = clamp(fighter.y, obstacle.y, obstacle.y + obstacle.h);
+        const dx = fighter.x - nearestX;
+        const dy = fighter.y - nearestY;
+        const distance = Math.hypot(dx, dy) || 1;
+        const overlap = fighter.radius - distance;
+        fighter.x += (dx / distance) * overlap;
+        fighter.y += (dy / distance) * overlap;
+      });
+    }
+
+    function lineOfSight(x1, y1, x2, y2) {
+      return !obstacles.some((obstacle) => segmentRectIntersection(x1, y1, x2, y2, obstacle));
+    }
+
+    function reflectProjectile(projectile, obstacle) {
+      const left = Math.abs(projectile.x - obstacle.x);
+      const right = Math.abs(projectile.x - (obstacle.x + obstacle.w));
+      const top = Math.abs(projectile.y - obstacle.y);
+      const bottom = Math.abs(projectile.y - (obstacle.y + obstacle.h));
+      const min = Math.min(left, right, top, bottom);
+      return min === left || min === right ? Math.PI - projectile.angle : -projectile.angle;
+    }
+
+    function circleRect(cx, cy, radius, rect) {
+      const nearestX = clamp(cx, rect.x, rect.x + rect.w);
+      const nearestY = clamp(cy, rect.y, rect.y + rect.h);
+      const dx = cx - nearestX;
+      const dy = cy - nearestY;
+      return dx * dx + dy * dy <= radius * radius;
+    }
+
+    function roundRect(context, x, y, width, height, radius) {
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.lineTo(x + width - radius, y);
+      context.quadraticCurveTo(x + width, y, x + width, y + radius);
+      context.lineTo(x + width, y + height - radius);
+      context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      context.lineTo(x + radius, y + height);
+      context.quadraticCurveTo(x, y + height, x, y + height - radius);
+      context.lineTo(x, y + radius);
+      context.quadraticCurveTo(x, y, x + radius, y);
+      context.closePath();
+    }
+
+    function segmentRectIntersection(x1, y1, x2, y2, rect) {
+      return lineIntersects(x1, y1, x2, y2, rect.x, rect.y, rect.x + rect.w, rect.y) ||
+        lineIntersects(x1, y1, x2, y2, rect.x + rect.w, rect.y, rect.x + rect.w, rect.y + rect.h) ||
+        lineIntersects(x1, y1, x2, y2, rect.x, rect.y + rect.h, rect.x + rect.w, rect.y + rect.h) ||
+        lineIntersects(x1, y1, x2, y2, rect.x, rect.y, rect.x, rect.y + rect.h);
+    }
+
+    function lineIntersects(x1, y1, x2, y2, x3, y3, x4, y4) {
+      const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      if (den === 0) return false;
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+      const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / den;
+      return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+    }
+
+    function distanceToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lengthSquared = dx * dx + dy * dy;
+      if (!lengthSquared) return Math.hypot(px - x1, py - y1);
+      let t = ((px - x1) * dx + (py - y1) * dy) / lengthSquared;
+      t = clamp(t, 0, 1);
+      const projX = x1 + t * dx;
+      const projY = y1 + t * dy;
+      return Math.hypot(px - projX, py - projY);
+    }
+
+    function normalize(x, y) {
+      const length = Math.hypot(x, y);
+      return length ? { x: x / length, y: y / length } : { x: 0, y: 0 };
+    }
+
+    function angleDiff(a, b) {
+      return Math.atan2(Math.sin(b - a), Math.cos(b - a));
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function randomRange(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function scaleMiniX(x) {
+      return x * minimap.width / WORLD.width;
+    }
+
+    function scaleMiniY(y) {
+      return y * minimap.height / WORLD.height;
+    }
+
+    window.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      if (["w", "a", "s", "d", " ", "r"].includes(key) || event.key === "Shift") event.preventDefault();
+      if (key === "r") {
+        startMatch(state.player?.hero.name || getLoadedHeroName());
+        return;
+      }
+      keys.add(key === "shift" ? "shift" : key);
+    });
+
+    window.addEventListener("keyup", (event) => {
+      const key = event.key.toLowerCase();
+      keys.delete(key === "shift" ? "shift" : key);
+    });
+
+    canvas.addEventListener("mousemove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = (event.clientX - rect.left) * (canvas.width / rect.width);
+      mouse.y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    });
+
+    canvas.addEventListener("mousedown", () => {
+      mouse.down = true;
+    });
+
+    window.addEventListener("mouseup", () => {
+      mouse.down = false;
+    });
+
+    startMatch(getLoadedHeroName());
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
